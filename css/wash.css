@@ -1,0 +1,79 @@
+/* Chemical wash story: one pinned stage on the same dark blue as the before-and-after photos below it. */
+.story { --stage-top: 96px; --dock-h: 70px; --stage-h: calc(100vh - var(--stage-top) - var(--dock-h)); background: var(--blue-d); color: #fff; }
+@supports (height: 100svh) { .story { --stage-h: calc(100svh - var(--stage-top) - var(--dock-h)); } }
+.story :focus-visible { outline-color: #fff; }
+.story h2, .story h3 { color: #fff; }
+.story-head { padding-top: 56px; padding-bottom: 8px; }
+.story .intro { color: #d5def0; }
+.story-track { position: relative; height: calc(var(--stage-h) + 460vh); }
+@supports (height: 100svh) { .story-track { height: calc(var(--stage-h) + 460svh); } }
+.story-stage { position: sticky; top: var(--stage-top); height: var(--stage-h); display: grid; grid-template-rows: minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); overflow: hidden; }
+.story-view { position: relative; min-height: 0; }
+.story-view canvas, .story-poster { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.story-view canvas { opacity: 0; }
+.story-poster { object-fit: contain; }
+.story.ready .story-view canvas { opacity: 1; }
+.story.ready .story-poster { visibility: hidden; }
+.story-hint { position: absolute; left: 50%; bottom: 4px; translate: -50% 0; margin: 0; display: grid; justify-items: center; font-size: .85rem; font-weight: 800; color: #d5def0; pointer-events: none; transition: opacity .25s; }
+.story-hint svg { rotate: 90deg; }
+.story-hint.gone { opacity: 0; }
+
+.story-info { padding-bottom: 6px; }
+.story-steps { list-style: none; margin: 0; padding: 0; display: grid; }
+.story-steps li { grid-area: 1 / 1; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .22s var(--ease), transform .22s var(--ease); }
+.story-steps li.on { opacity: 1; transform: none; pointer-events: auto; }
+.story-steps li:not(.on) .story-cta { visibility: hidden; }
+.story-steps h3, .story-still h3 { font-size: 1.35rem; }
+.story-steps p, .story-still p { margin: 4px 0 0; color: #d5def0; font-size: 1rem; line-height: 1.4; max-width: 46ch; }
+.story-t { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 14px; }
+.story-cta { display: flex; margin-top: 10px; }
+.story-cta .btn { flex: 1 1 auto; }
+.story-price { font-size: 1.25rem; font-weight: 900; color: var(--red); font-variant-numeric: tabular-nums; }
+
+.story-bar { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; margin-top: 4px; }
+.story-bar button { display: flex; align-items: center; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.story-bar i { display: block; width: 100%; height: 5px; border-radius: 3px; overflow: hidden; background: rgba(255, 255, 255, .22); transition: height .15s; }
+.story-bar button:hover i { height: 9px; }
+.story-bar b { display: block; width: 100%; height: 100%; background: var(--red); transform: scaleX(0); transform-origin: left; }
+.story-foot { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 0; font-size: .85rem; line-height: 1.3; color: #b8c5e0; }
+.story-foot a { display: inline-flex; flex: none; align-items: center; min-height: 44px; color: #fff; font-weight: 800; }
+
+/* Stills version */
+.story-still { display: none; list-style: none; margin-block: 0; padding: 18px 0 56px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; align-items: start; }
+.story.still .story-track { display: none; }
+.story.still .story-still { display: grid; }
+.story-still img { width: 100%; height: auto; margin-bottom: 8px; border-radius: 4px; background: var(--blue-dd); }
+.story-still h3 { font-size: 1.1rem; }
+.story-still p { font-size: .92rem; }
+.story-still .story-still-end { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 18px; }
+.story-still .story-cta { flex: 1 1 260px; max-width: 360px; }
+.story + .sec-blue { border-top: 1px solid rgba(255, 255, 255, .18); }
+
+@media (min-width: 720px) {
+  .story-head { padding-top: 76px; }
+  .story-still { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 18px; }
+  .story-info { width: min(720px, 100% - 32px); padding-bottom: 14px; }
+  .story-steps li { text-align: center; }
+  .story-steps .story-t { justify-content: center; }
+  .story-steps p { margin-inline: auto; }
+  .story-cta { justify-content: center; }
+  .story-cta .btn { flex: 0 0 auto; min-width: 280px; }
+}
+@media (max-width: 370px) {
+  .story-steps h3 { font-size: 1.18rem; }
+  .story-steps p { font-size: .92rem; }
+  .story-cta { margin-top: 6px; }
+  .story-foot { font-size: .78rem; }
+}
+/* Short phone screens: tighter words, so the aircon keeps its space */
+@media (max-width: 719px) and (max-height: 700px) {
+  .story-hint { display: none; }
+  .story-steps h3 { font-size: 1.12rem; }
+  .story-steps p { margin-top: 2px; font-size: .9rem; line-height: 1.32; }
+  .story-price { font-size: 1.1rem; }
+  .story-cta { margin-top: 6px; }
+  .story-cta .btn { min-height: 42px; }
+  .story-bar { margin-top: 0; }
+  .story-bar button, .story-foot a { height: 34px; min-height: 34px; }
+  .story-info { padding-bottom: 2px; }
+}

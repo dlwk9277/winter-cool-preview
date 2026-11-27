@@ -1,59 +1,110 @@
-/* =====================================================================
-   Winter Cool Air-Con Service: website settings
-   ---------------------------------------------------------------------
-   The ONE file to edit. Change the text, save, refresh the page.
-   Keep the quotes " " and commas exactly as they are.
-
-   Anything that still says XXXXXXXX, ___, "Service name", "Area 1",
-   "Problem 5" etc. is a BLANK waiting for the owner. Blanks show with a
-   dashed underline on the page; the underline disappears once you
-   type the real value.
-   ===================================================================== */
-
-// WhatsApp number: 8 digits, no spaces, no +65.   Example: "91234567"
-// Used by every WhatsApp button and by the enquiry form.
-var WHATSAPP_NUMBER = "XXXXXXXX";
+/* Winter Cool Air-Con Service: website settings */
 
 window.SITE = {
-  phoneDisplay: "9025 9840",
-  phoneIntl: "6590259840",           // call button: country code + number
-
-  hours: "Mon-Sun: __:__ to __:__",  // e.g. "Mon-Sat: 9:00am to 6:00pm"
+  /* ---- Contact: calls go to the office, WhatsApp goes to the mobile ---- */
+  phoneDisplay: "+65 9129 9287",      // office number, shown next to Call buttons
+  phoneIntl: "6591299287",            // Call buttons: 65 + number, no spaces
+  whatsappNumber: "6590259840",       // WhatsApp link = https://wa.me/ + this number
+  whatsappMessage: "Hi, I'd like to book an aircon service.",
 
   address: "120 Hillview Avenue, #07-01 Kewalram Hillview, Singapore 669594",
-  mapQuery: "120 Hillview Avenue #07-01 Kewalram Hillview Singapore 669594",
+  mapQuery: "120 Hillview Avenue, Singapore 669594",
+  areaText: "We serve all of Singapore.",
+  hoursOn: false,
+  hoursText: "",
 
-  // Problems in the enquiry dropdown (6 slots). zh = Chinese label (optional).
-  problems: [
-    { en: "Not cold enough", zh: "不够冷" },
-    { en: "Leaking",         zh: "漏水" },
-    { en: "Noisy",           zh: "有噪音" },
-    { en: "Needs servicing", zh: "需要保养" },
-    { en: "Problem 5" },
-    { en: "Problem 6" }
-  ],
+  /* ---- Banner and promotions ---- */
+  banner: { on: false, text: "" },    // thin bar at the very top of every page
+  promos: [],                         // [{ title, text, img }]  (section hides when empty)
 
-  // 6 service cards. img = file in assets/img/
+  /* ---- Website text ---- */
+  text: {
+    heroTitle: "Price first. Then cold air.",
+    heroSub: "Aircon servicing, chemical wash, gas top-up, repair and new installation across Singapore.",
+    servicesTitle: "What we do",
+    servicesIntro: "One team for servicing, repair and installation.",
+    pricesTitle: "Full price list",
+    pricesIntro: "Prices are per visit. No contract needed.",
+    quoteTitle: "Work out your price, then book",
+    quoteIntro: "Pick the service and the number of units. Your booking goes to us on WhatsApp."
+  },
+
+  /* ---- Images (real job photos from Winter Cool) ---- */
+  heroImg: "assets/img/work/mitsubishi.webp",
+  heroAlt: "Mitsubishi Electric wall aircon above a bedroom door",
   services: [
-    { name: "Service name", text: "Short description", img: "p1.webp", alt: "Wall-mounted aircon indoor unit" },
-    { name: "Service name", text: "Short description", img: "p2.webp", alt: "Aircon indoor unit on a wood panel wall" },
-    { name: "Service name", text: "Short description", img: "p4.webp", alt: "Aircon outdoor unit against a teal wall" },
-    { name: "Service name", text: "Short description", img: "p5.webp", alt: "White split aircon indoor unit" },
-    { name: "Service name", text: "Short description", img: "p6.webp", alt: "Aircon outdoor unit on a wall" },
-    { name: "Service name", text: "Short description", img: "p7.webp", alt: "Aircon outdoor unit with a large fan" }
+    { name: "Aircon servicing",        text: "Cleaning and checking so your aircon stays cold and quiet.", img: "assets/img/work/panel.webp",     alt: "Aircon inner cover, washed clean" },
+    { name: "Chemical wash",           text: "We take the unit apart and wash the coil with chemical.",    img: "assets/img/work/coil-foam.webp", alt: "Aircon coil covered in chemical foam" },
+    { name: "Gas top-up",              text: "R22, R410 and R32, when the air is no longer cold.",          img: "",                               alt: "" },
+    { name: "Repair and checking",     text: "We find the fault and tell you the price before we fix it.", img: "assets/img/work/bracket.webp",   alt: "Indoor unit taken down, bracket and pipes on the wall" },
+    { name: "New aircon installation", text: "Supply and fit a new unit. Ask us for a quote.",              img: "assets/img/work/daikin.webp",    alt: "Daikin wall aircon" }
   ],
 
-  // Prices
-  prices: [
-    { service: "Service", from: "From $___" },
-    { service: "Service", from: "From $___" },
-    { service: "Service", from: "From $___" },
-    { service: "Service", from: "From $___" }
+  /* ---- Chemical wash, step by step (before and after photos) ---- */
+  steps: [
+    { img: "assets/img/work/cover-off.webp",   title: "Take it apart",        text: "Covers and trays come off and get washed." },
+    { img: "assets/img/work/coil-foam.webp",   title: "Chemical on the coil", text: "The foam lifts the dirt out of the coil." },
+    { img: "assets/img/work/coil-rinsed.webp", title: "Rinse it clean",       text: "We rinse the coil until the fins are clear." }
   ],
 
-  // Areas served
-  areas: ["Area 1", "Area 2", "Area 3", "Area 4", "Area 5", "Area 6"],
+  /* ---- Chemical wash animation (3D, follows the visitor's scroll) ----
+     on: false hides the whole section. Keep exactly six steps: the animation matches them. */
+  washStory: {
+    on: true,
+    title: "How a chemical wash works",
+    intro: "The unit comes apart, gets washed and dried, then goes back together.",
+    note: "Illustration only.",
+    cta: "Book a chemical wash",
+    message: "Hi, I'd like to book a chemical wash.",
+    steps: [
+      { title: "Before the wash", text: "Dust and grime build up on the covers, filters, coil and fan." },
+      { title: "Taken apart", text: "The covers, filters, drain tray and inner parts come off." },
+      { title: "Washed", text: "Chemical foam goes on, then water rinses the dirt away." },
+      { title: "Dried", text: "The washed parts are dried before they go back." },
+      { title: "Put back", text: "Each part goes back on, in order." },
+      { title: "Clean again", text: "Back together, clean and fresh." }
+    ]
+  },
 
-  // Real customer reviews, only with the owner's OK. { name: "Mei", text: "..." }
-  reviews: []
+  /* ---- Our work gallery ---- */
+  photos: [
+    { src: "assets/img/work/mitsubishi.webp",  caption: "Mitsubishi Electric wall unit" },
+    { src: "assets/img/work/coil-rinsed.webp", caption: "Coil after rinsing" },
+    { src: "assets/img/work/daikin.webp",      caption: "Daikin wall unit" },
+    { src: "assets/img/work/bracket.webp",     caption: "Unit taken down, pipes ready" },
+    { src: "assets/img/work/cover-off.webp",   caption: "Parts off for washing" },
+    { src: "assets/img/work/panel.webp",       caption: "Inner cover, washed" }
+  ],
+
+  /* ---- Prices (numbers only, no $ sign) ----
+     { units: 1, price: 50 }                 = 1 unit costs $50 in total
+     { units: 3, price: 30, andUp: true }    = 3 units and above, $30 for EACH unit */
+  prices: {
+    oneTime: {                        // A: normal servicing, no contract
+      brands: "Daikin, Mitsubishi, Panasonic",
+      rows: [ { units: 1, price: 50 }, { units: 3, price: 30, andUp: true } ]
+    },
+    contract: {                       // E: leave price empty to show "Ask for a quote"
+      price: "",
+      note: "1 year, 4 services. Costs less than 4 one-time services."
+    },
+    other: {                          // D: other brands and models
+      rows: [ { units: 1, price: 50 }, { units: 2, price: 40, andUp: true } ],
+      note: "Takes more time per unit."
+    },
+    chem: {                           // B: chemical wash
+      time: "1.5 to 2 hours per unit",
+      rows: [ { units: 1, price: 150, andUp: true } ],
+      note: "Contract customers get a discount."
+    },
+    gas: [                            // C: gas top-up (lowest and highest)
+      { type: "R22",  min: 50,  max: 100 },
+      { type: "R410", min: 80,  max: 180 },
+      { type: "R32",  min: 130, max: 200 }
+    ],
+    quoteNote: "Installation, checking and repair: contact us for a quote."
+  },
+
+  /* ---- Chinese wording (built-in words are in i18n.js) ---- */
+  zh: {}
 };
