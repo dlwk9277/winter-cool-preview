@@ -40,7 +40,13 @@ window.SITE = {
     { name: "New aircon installation", text: "Supply and fit a new unit. Ask us for a quote.",              img: "assets/img/work/daikin.webp",    alt: "Daikin wall aircon" }
   ],
 
-  /* ---- Chemical wash, step by step (before and after photos) ---- */
+  compare: {
+    before: "assets/img/work/coil-before.webp",
+    after: "assets/img/work/coil-after.webp",
+    caption: "Cooling coil, before and after cleaning."
+  },
+
+  /* ---- Chemical wash, step by step (three photos) ---- */
   steps: [
     { img: "assets/img/work/cover-off.webp",   title: "Take it apart",        text: "Covers and trays come off and get washed." },
     { img: "assets/img/work/coil-foam.webp",   title: "Chemical on the coil", text: "The foam lifts the dirt out of the coil." },

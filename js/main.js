@@ -156,19 +156,23 @@
       return '<li class="rv' + (s.img ? '' : ' noimg') + '">' + pic + '<div class="t"><h3>' + esc(T(s.name)) + '</h3><p>' + esc(T(s.text)) + '</p></div></li>';
     }).join('');
 
-    /* before and after */
-    var labels = ['Before', 'During', 'After'];
+    /* before and after: the side-by-side pair, then the three step photos */
+    var C = S.compare || {}, pair = !!(C.before && C.after);
     var steps = S.steps || [];
-    $('#wash').hidden = !steps.length;
-    $$('a[href="#wash"]').forEach(function (a) { a.hidden = !steps.length; });
-    $('#wash-list').innerHTML = steps.map(function (s, i) {
-      return '<li class="rv"><figure><div class="ph"><img src="' + esc(img(s.img)) + '" alt="" loading="lazy"><span class="lbl">' + esc(T(labels[i] || '')) + '</span></div><figcaption><h3>' + esc(T(s.title)) + '</h3><p>' + esc(T(s.text)) + '</p></figcaption></figure></li>';
+    $('#wash').hidden = !(steps.length || pair);
+    $$('a[href="#wash"]').forEach(function (a) { a.hidden = !(steps.length || pair); });
+    $('#ba').hidden = !pair;
+    $('#ba').innerHTML = !pair ? '' : '<div class="ba-pair">' + [['before', 'Before', 'Aircon coil before cleaning'], ['after', 'After', 'Aircon coil after cleaning']].map(function (x) {
+      return '<figure><img src="' + esc(img(C[x[0]])) + '" width="720" height="1200" alt="' + esc(T(x[2])) + '" loading="lazy"><figcaption class="lbl">' + esc(T(x[1])) + '</figcaption></figure>';
+    }).join('') + '</div>' + (C.caption ? '<p>' + esc(T(C.caption)) + '</p>' : '');
+    $('#wash-list').innerHTML = steps.map(function (s) {
+      return '<li class="rv"><figure><div class="ph"><img src="' + esc(img(s.img)) + '" alt="" loading="lazy"></div><figcaption><h3>' + esc(T(s.title)) + '</h3><p>' + esc(T(s.text)) + '</p></figcaption></figure></li>';
     }).join('');
 
     /* chemical wash animation (js/wash.js): words, price and WhatsApp link follow the settings */
     if (window.WashStory) {
       var story = S.washStory || {}, cw = ((p.chem || {}).rows || [])[0];
-      window.WashStory.render({ story: S.washStory, t: T, photos: steps.length,
+      window.WashStory.render({ story: S.washStory, t: T, photos: steps.length || pair,
         price: cw && Number(cw.units) === 1 ? (cw.andUp ? (lang === 'zh' ? '每台 ' + money(cw.price) : money(cw.price) + ' per unit') : unitWord(1) + (lang === 'zh' ? ' ' : ': ') + money(cw.price)) : '',
         link: digits(S.whatsappNumber) ? waLink(T(story.message)) : '' });
     }

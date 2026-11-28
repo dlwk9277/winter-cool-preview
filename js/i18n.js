@@ -23,6 +23,8 @@
     "Before and after: chemical wash": "清洗前后：化学清洗",
     "Real photos from our jobs. This is what a chemical wash looks like.": "我们工作中的真实照片。化学清洗就是这样做的。",
     "Before": "清洗前", "During": "清洗中", "After": "清洗后",
+    "Cooling coil, before and after cleaning.": "冷凝管清洗前和清洗后。",
+    "Aircon coil before cleaning": "清洗前的冷凝管", "Aircon coil after cleaning": "清洗后的冷凝管",
     "Take it apart": "拆开冷气", "Covers and trays come off and get washed.": "外壳和水盘拆下来清洗。",
     "Chemical on the coil": "冷凝管上药水", "The foam lifts the dirt out of the coil.": "泡沫把冷凝管里的污垢带出来。",
     "Rinse it clean": "冲洗干净", "We rinse the coil until the fins are clear.": "冲洗冷凝管，直到散热片干净。",
