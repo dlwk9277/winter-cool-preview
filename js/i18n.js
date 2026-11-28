@@ -11,7 +11,7 @@
     "Walk in. Feel the chill.": "一进门，透心凉。",
     "Price first. See it before you book.": "价格先看清楚，再预约。",
     "Chemical wash animation": "化学清洗动画", "Skip": "跳过",
-    "Swipe up to wash it": "上滑开始清洗", "Scroll to wash it": "滚动开始清洗",
+    "Swipe up to wash it": "上滑开始清洗", "Scroll to wash it": "滚动开始清洗", "Tap to play": "点击播放",
     "Dirty aircon?": "冷气脏了？", "Clean and cold": "干净又清凉",
     "Illustration of a chemical wash.": "化学清洗示意动画。",
     "Aircon servicing, chemical wash, gas top-up, repair and new installation across Singapore.": "全新加坡提供冷气保养、化学清洗、加气、维修和新冷气安装。",

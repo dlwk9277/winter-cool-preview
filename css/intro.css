@@ -31,6 +31,8 @@
 .curtain .intro-go:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .curtain.playing { cursor: default; }
 .curtain.playing .intro-go { visibility: hidden; }
+.curtain.tap .intro-go svg { display: none; }
+.curtain.tap .intro-go { padding-left: 24px; }
 @keyframes intro-nudge { 50% { transform: translateY(-5px); } }
 .intro-view video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
 
