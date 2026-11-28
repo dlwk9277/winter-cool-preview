@@ -1,27 +1,29 @@
 /* The 5-second chemical wash intro: a short video that opens into the page.
-   Plays once per visit. Any tap, scroll or Esc skips it. Not shown for "reduce motion", data saver,
-   links to a section (#prices) or the dashboard preview. Add ?intro to a link to watch it again.
-   Words and on/off: "intro" in js/config.js. Video: assets/intro/ (made by docs/aircon-3d/intro-video.js). */
+   Shows every time the page is opened and waits for the visitor: a swipe, scroll or tap plays it,
+   so nobody misses the start. A second swipe or tap, Skip or Esc closes it.
+   Phones that refuse to play video (iPhone Low Power Mode) get the same animation as a moving picture.
+   Words and on/off: "intro" in js/config.js. Files: assets/intro/ (made by docs/aircon-3d/intro-video.js). */
 (function () {
   var el = document.getElementById('intro');
   if (!el) return;
   var S = window.SITE || {}, I = window.I18N, cfg = S.intro || {}, root = document.documentElement;
-  var force = /[?&]intro\b/.test(location.search), seen = false;
-  try { seen = !!sessionStorage.getItem('wc-intro'); } catch (e) { /* private window: play it */ }
-  var wanted = cfg.on !== false && I && (force || (!seen && !location.hash && !/[?&]draft\b/.test(location.search)));
-  var still = !window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches || !!(navigator.connection && navigator.connection.saveData);
-  if (!wanted || still) { el.parentNode.removeChild(el); return; }
+  if (cfg.on === false || !I) { el.parentNode.removeChild(el); return; }
 
   var video = document.getElementById('intro-video'), cap = document.getElementById('intro-cap'), bar = document.getElementById('intro-bar');
+  var go = document.getElementById('intro-go'), skip = document.getElementById('intro-skip');
   var FROM = [0, .8, 1.7, 3.35, 4.2];   // second of the video where each caption starts
   var CHILL = 4.5, OPEN = 4.93;          // cold air fills the screen, then the page opens
-  var over = false, raf = 0, wait = 0, cap0 = -1, hushed = [];
+  var over = false, raf = 0, wait = 0, cap0 = -1, hushed = [], picture = null, began = 0, backing = false;
+  var playing = false, started = 0, spare = null, touchY = null, wheelAt = -1e9;
+  var PATIENCE = 12000;                  // longest wait for a weak signal before the page opens anyway
   I.setZh(S.zh);
   var t = function (s) { return I.t(s || ''); };
   var words = cfg.captions || [];
 
   el.setAttribute('aria-label', t('Chemical wash animation'));
-  document.getElementById('intro-skip').textContent = t('Skip');
+  skip.textContent = t('Skip');
+  var finger = !window.matchMedia || matchMedia('(pointer: coarse)').matches;
+  document.getElementById('intro-go-words').textContent = t(finger ? 'Swipe up to wash it' : 'Scroll to wash it');
   document.getElementById('intro-note').textContent = t(cfg.note);
   root.classList.add('intro-on');
   el.hidden = false;
@@ -41,13 +43,14 @@
   }
   function tick() {
     if (over) return;
-    var at = video.currentTime;
+    var at = picture ? (performance.now() - began) / 1000 : video.currentTime;
     caption(at);
     bar.style.transform = 'scaleX(' + Math.min(1, at / OPEN).toFixed(3) + ')';
     if (at >= CHILL) el.classList.add('chill');
     if (at >= OPEN) return done();
     raf = requestAnimationFrame(tick);
   }
+  function run(ms) { patience(ms); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); }
   /* never hold a visitor on a stuck screen */
   function patience(ms) { clearTimeout(wait); wait = setTimeout(done, ms); }
 
@@ -55,36 +58,119 @@
     if (over) return;
     over = true;
     clearTimeout(wait); cancelAnimationFrame(raf);
-    try { sessionStorage.setItem('wc-intro', '1'); } catch (e) { /* ignore */ }
     video.pause();
     hushed.forEach(function (c) { c.inert = false; });
     if (el.contains(document.activeElement)) document.activeElement.blur();
     window.removeEventListener('keydown', key);
     root.classList.remove('intro-on');   // lets the headline and price card rise in
     el.classList.add('out');
-    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 700);
+    setTimeout(function () {
+      if (el.parentNode) el.parentNode.removeChild(el);
+      if (picture) URL.revokeObjectURL(picture.src);
+    }, 700);
   }
-  function key(e) { if (e.key === 'Escape') done(); }
 
-  el.addEventListener('click', done);
-  el.addEventListener('wheel', done, { passive: true });
-  el.addEventListener('touchmove', done, { passive: true });
+  /* the moving-picture copy of the video, fetched once, and only on phones that need it */
+  function fetchPicture() {
+    if (!spare) {
+      spare = fetch('assets/intro/wash.webp').then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); });
+      spare.catch(function () { spare = null; });
+    }
+    return spare;
+  }
+
+  /* The video was refused or cannot be read: show the same five seconds as an animated picture,
+     which battery savers leave alone. Built from memory so it always starts at the beginning. */
+  function backup() {
+    if (over || backing) return;
+    backing = true;
+    video.pause();
+    patience(PATIENCE);
+    fetchPicture()
+      .then(function (b) {
+        if (over) return;
+        var img = new Image();
+        img.alt = ''; img.width = 405; img.height = 540;
+        img.onload = function () {
+          if (over) return;
+          picture = img;
+          video.parentNode.replaceChild(img, video);
+          began = performance.now();
+          run(8000);
+        };
+        img.onerror = done;
+        img.src = URL.createObjectURL(b);
+      })
+      .catch(done);
+  }
+
+  /* the visitor's first swipe, scroll or tap */
+  function play() {
+    if (over || playing) return;
+    playing = true; started = performance.now();
+    el.classList.add('playing');
+    go.disabled = true;
+    el.focus({ preventScroll: true });
+    patience(PATIENCE);
+    if (!video.src) load();
+    if (video.error) return backup();
+    if (video.currentTime) video.currentTime = 0;
+    var p = video.play();
+    if (p && p.then) p.then(function () { if (!backing) run(8000); }, backup);
+  }
+  /* a swipe or tap: the first one plays, the next one closes */
+  function act() {
+    if (!playing) play();
+    else if (performance.now() - started > 350) done();
+  }
+  function key(e) {
+    if (e.key === 'Escape') return done();
+    if (e.altKey || e.ctrlKey || e.metaKey || e.target === skip) return;
+    if (['ArrowDown', 'PageDown', 'Enter', ' '].indexOf(e.key) < 0) return;
+    e.preventDefault();
+    if (!e.repeat) act();
+  }
+
+  el.addEventListener('click', function (e) { if (skip.contains(e.target)) done(); else act(); });
+  el.addEventListener('wheel', function (e) {
+    if (e.ctrlKey) return;
+    /* one trackpad flick sends many events: only a scroll after a pause counts as the next one */
+    var isNew = e.timeStamp - wheelAt > 220;
+    wheelAt = e.timeStamp;
+    if (isNew) act();
+  }, { passive: true });
+  /* swipes count when the finger lifts: iPhones only let video start from there */
+  el.addEventListener('touchstart', function (e) { touchY = e.touches.length === 1 ? e.touches[0].clientY : null; }, { passive: true });
+  el.addEventListener('touchend', function (e) {
+    if (touchY === null || skip.contains(e.target)) return;
+    var moved = Math.abs(e.changedTouches[0].clientY - touchY);
+    touchY = null;
+    if (moved < 10) return;          // a tap: the click that follows handles it
+    if (e.cancelable) e.preventDefault();
+    act();
+  });
   window.addEventListener('keydown', key);
-  video.addEventListener('playing', function () { patience(8000); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); });
-  video.addEventListener('waiting', function () { patience(2500); });
-  video.addEventListener('ended', done);
-  video.addEventListener('error', done);
+  video.addEventListener('playing', function () { if (playing && !backing) run(8000); });
+  video.addEventListener('waiting', function () { if (playing && !backing) patience(PATIENCE); });
+  video.addEventListener('ended', function () { if (playing) done(); });
+  video.addEventListener('error', function () { if (playing) backup(); else fetchPicture(); });
 
-  function start() {
-    if (over) return;
-    caption(0);
-    patience(3000);
+  function load() {
     video.muted = true;
     video.poster = 'assets/intro/poster.webp';
     video.src = 'assets/intro/wash.mp4';
-    var p = video.play();
-    if (p && p.catch) p.catch(done);   // autoplay refused (for example iPhone Low Power Mode)
   }
-  if (document.hidden) document.addEventListener('visibilitychange', function shown() { if (!document.hidden) { document.removeEventListener('visibilitychange', shown); start(); } });
-  else start();
+  /* While waiting: load the video, and find out whether this phone will play it. If it refuses,
+     fetch the moving picture now so it is ready for the swipe. */
+  function ready() {
+    if (over || playing) return;
+    load();
+    var p = video.play();
+    if (p && p.then) p.then(
+      function () { if (!playing) { video.pause(); video.currentTime = 0; } },
+      function (err) { if (err && err.name === 'NotAllowedError') fetchPicture(); });
+  }
+  caption(0);
+  if (document.hidden) document.addEventListener('visibilitychange', function shown() { if (!document.hidden) { document.removeEventListener('visibilitychange', shown); ready(); } });
+  else ready();
 })();

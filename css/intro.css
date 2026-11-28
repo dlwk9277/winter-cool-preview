@@ -12,7 +12,7 @@
 .curtain .intro-skip:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
 .intro-view { position: relative; min-height: 0; container-type: size; display: grid; place-items: center; }
-.intro-view video { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none;
+.intro-view > * { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none;
   width: min(100cqw, 75cqh); height: min(133.333cqw, 100cqh);
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent), linear-gradient(transparent, #000 8%, #000 92%, transparent);
   -webkit-mask-composite: source-in;
@@ -24,6 +24,15 @@
 .intro-cap.in { animation: intro-cap .35s var(--ease) both; }
 .intro-note { margin: 6px 0 0; font-size: .86rem; font-weight: 600; opacity: .8; }
 @keyframes intro-cap { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* the invitation to start; it keeps its room once playing so the picture doesn't jump */
+.intro-go { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; margin-top: 12px; padding: 0 24px 0 18px; border: 0; border-radius: var(--r); background: #fff; color: #011f5e; font: inherit; font-size: 1.05rem; font-weight: 900; cursor: pointer; }
+.intro-go svg { width: 24px; height: 24px; flex: none; animation: intro-nudge 1.4s var(--ease) infinite; }
+.curtain .intro-go:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.curtain.playing { cursor: default; }
+.curtain.playing .intro-go { visibility: hidden; }
+@keyframes intro-nudge { 50% { transform: translateY(-5px); } }
+.intro-view video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
 
 .intro-bar { height: 5px; margin-bottom: env(safe-area-inset-bottom); background: rgba(255, 255, 255, .22); }
 .intro-bar b { display: block; height: 100%; background: var(--red); transform: scaleX(0); transform-origin: left; }
@@ -37,4 +46,5 @@ html.intro-on .stage-copy > *, html.intro-on .pcard, html.intro-on .stage-img, h
   .intro-skip { margin-top: 8px; }
   .intro-words { padding-bottom: 8px; }
   .intro-cap { font-size: 1.5rem; }
+  .intro-go { min-height: 44px; margin-top: 6px; }
 }

@@ -13,23 +13,24 @@
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/intro.css">
+<link rel="stylesheet" href="css/intro.css?v=2">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"HVACBusiness","name":"Winter Cool Air-Con Service Pte Ltd","telephone":"+6591299287","address":{"@type":"PostalAddress","streetAddress":"120 Hillview Avenue, #07-01 Kewalram Hillview","postalCode":"669594","addressCountry":"SG"},"areaServed":"Singapore"}
 </script>
 </head>
 <body>
 
-<!-- INTRO: 5-second chemical wash video that opens into the page (js/intro.js; "intro" in js/config.js) -->
+<!-- INTRO: 5-second chemical wash video, played by the visitor's swipe, that opens into the page (js/intro.js; "intro" in js/config.js) -->
 <div class="curtain" id="intro" role="dialog" aria-modal="true" aria-label="Chemical wash animation" tabindex="-1" hidden>
   <button type="button" class="intro-skip" id="intro-skip">Skip</button>
   <div class="intro-view"><video id="intro-video" width="810" height="1080" muted playsinline preload="auto" disableremoteplayback aria-hidden="true"></video></div>
-  <div class="intro-words"><p class="intro-cap" id="intro-cap" aria-live="polite"></p><p class="intro-note" id="intro-note"></p></div>
+  <div class="intro-words"><p class="intro-cap" id="intro-cap" aria-live="polite"></p><p class="intro-note" id="intro-note"></p>
+    <button type="button" class="intro-go" id="intro-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M6 15l6-6 6 6"/></svg><span id="intro-go-words">Swipe up to wash it</span></button></div>
   <div class="intro-bar" aria-hidden="true"><b id="intro-bar"></b></div>
 </div>
 <script src="js/config.js"></script>
-<script src="js/i18n.js"></script>
-<script src="js/intro.js"></script>
+<script src="js/i18n.js?v=2"></script>
+<script src="js/intro.js?v=2"></script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
