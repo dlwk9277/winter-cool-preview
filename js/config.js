@@ -19,7 +19,8 @@ window.SITE = {
 
   /* ---- Website text ---- */
   text: {
-    heroTitle: "Price first. Then cold air.",
+    heroTitle: "Walk in. Feel the chill.",
+    priceNote: "Price first. See it before you book.",
     heroSub: "Aircon servicing, chemical wash, gas top-up, repair and new installation across Singapore.",
     servicesTitle: "What we do",
     servicesIntro: "One team for servicing, repair and installation.",
@@ -53,23 +54,12 @@ window.SITE = {
     { img: "assets/img/work/coil-rinsed.webp", title: "Rinse it clean",       text: "We rinse the coil until the fins are clear." }
   ],
 
-  /* ---- Chemical wash animation (3D, follows the visitor's scroll) ----
-     on: false hides the whole section. Keep exactly six steps: the animation matches them. */
-  washStory: {
+  /* ---- Intro: the 5-second wash animation when the page opens ----
+     on: false turns it off. Keep exactly five captions: they are timed to the video. */
+  intro: {
     on: true,
-    title: "How a chemical wash works",
-    intro: "The unit comes apart, gets washed and dried, then goes back together.",
-    note: "Illustration only.",
-    cta: "Book a chemical wash",
-    message: "Hi, I'd like to book a chemical wash.",
-    steps: [
-      { title: "Before the wash", text: "Dust and grime build up on the covers, filters, coil and fan." },
-      { title: "Taken apart", text: "The covers, filters, drain tray and inner parts come off." },
-      { title: "Washed", text: "Chemical foam goes on, then water rinses the dirt away." },
-      { title: "Dried", text: "The washed parts are dried before they go back." },
-      { title: "Put back", text: "Each part goes back on, in order." },
-      { title: "Clean again", text: "Back together, clean and fresh." }
-    ]
+    captions: ["Dirty aircon?", "Taken apart", "Washed", "Put back", "Clean and cold"],
+    note: "Illustration of a chemical wash."
   },
 
   /* ---- Our work gallery ---- */

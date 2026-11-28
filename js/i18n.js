@@ -8,7 +8,11 @@
     "Menu": "菜单", "Main": "主导航", "Footer": "页脚", "How to book": "预约步骤", ".": "。",
     "Work out your price": "计算您的价格", "On this page": "本页内容", "Free preview made by Jie Builds.": "由 Jie Builds 制作的免费预览。",
     /* hero and guide */
-    "Price first. Then cold air.": "先看价格，再享清凉。",
+    "Walk in. Feel the chill.": "一进门，透心凉。",
+    "Price first. See it before you book.": "价格先看清楚，再预约。",
+    "Chemical wash animation": "化学清洗动画", "Skip": "跳过",
+    "Dirty aircon?": "冷气脏了？", "Clean and cold": "干净又清凉",
+    "Illustration of a chemical wash.": "化学清洗示意动画。",
     "Aircon servicing, chemical wash, gas top-up, repair and new installation across Singapore.": "全新加坡提供冷气保养、化学清洗、加气、维修和新冷气安装。",
     "See the price": "看价格", "Work out your total": "算总价",
     /* services */

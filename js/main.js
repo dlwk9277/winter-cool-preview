@@ -90,7 +90,7 @@
     });
     $$('[data-i-aria]').forEach(function (el) { el.setAttribute('aria-label', T(el.dataset.iAria)); });
     Object.keys(S.text || {}).forEach(function (k) { var el = document.getElementById('t-' + k); if (el) el.textContent = T(S.text[k]); });
-    /* a two-part headline ("Price first. Then cold air.") gets its second part on a red block */
+    /* a two-part headline ("Walk in. Feel the chill.") gets its second part on a red block */
     var h1 = $('#t-heroTitle'), two = h1.textContent.match(/^(.+?(?:[.!?,](?=\s)|[。！？，]))\s*(.+)$/);
     if (two) h1.innerHTML = '<span>' + esc(two[1]) + '</span> <span class="pop">' + esc(two[2]) + '</span>';
   }
@@ -169,14 +169,6 @@
       return '<li class="rv"><figure><div class="ph"><img src="' + esc(img(s.img)) + '" alt="" loading="lazy"></div><figcaption><h3>' + esc(T(s.title)) + '</h3><p>' + esc(T(s.text)) + '</p></figcaption></figure></li>';
     }).join('');
 
-    /* chemical wash animation (js/wash.js): words, price and WhatsApp link follow the settings */
-    if (window.WashStory) {
-      var story = S.washStory || {}, cw = ((p.chem || {}).rows || [])[0];
-      window.WashStory.render({ story: S.washStory, t: T, photos: steps.length || pair,
-        price: cw && Number(cw.units) === 1 ? (cw.andUp ? (lang === 'zh' ? '每台 ' + money(cw.price) : money(cw.price) + ' per unit') : unitWord(1) + (lang === 'zh' ? ' ' : ': ') + money(cw.price)) : '',
-        link: digits(S.whatsappNumber) ? waLink(T(story.message)) : '' });
-    }
-
     /* price sheet */
     $('#p-brands').textContent = T(O.brands); $('#p-onetime').innerHTML = tiles(O.rows);
     var cp = String((p.contract || {}).price || '').trim();
@@ -236,7 +228,7 @@
         });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['top-stage', 'services', 'how', 'wash', 'prices', 'book', 'work', 'contact'].forEach(function (id) { var s = document.getElementById(id); if (s) spy.observe(s); });
+    ['top-stage', 'services', 'wash', 'prices', 'book', 'work', 'contact'].forEach(function (id) { var s = document.getElementById(id); if (s) spy.observe(s); });
   }
 
   /* ---------- Three-line menu: a modal dialog, so Esc, focus and the page behind are handled by the browser ---------- */
