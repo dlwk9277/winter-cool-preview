@@ -80,7 +80,7 @@
     "Office, for calls": "办公室电话", "Call the office": "致电办公室", "Mobile, for WhatsApp": "手机（WhatsApp）", "Message on WhatsApp": "发 WhatsApp 信息", "Address": "地址", "Areas": "服务地区", "Opening hours": "营业时间",
     "We serve all of Singapore.": "我们服务全新加坡。",
     /* photo descriptions */
-    "Mitsubishi Electric wall aircon above a bedroom door": "卧室门上方的 Mitsubishi Electric 壁挂冷气",
+    "Mitsubishi Electric wall aircon above a bedroom door": "卧室门上方的 Mitsubishi Electric 壁挂冷气", "Wall aircon blowing cool air": "吹出冷风的壁挂冷气",
     "Aircon inner cover, washed clean": "清洗干净的冷气内盖", "Aircon coil covered in chemical foam": "喷上化学泡沫的冷凝管",
     "Indoor unit taken down, bracket and pipes on the wall": "拆下室内机后，墙上的支架和管线", "Daikin wall aircon": "Daikin 壁挂冷气",
     /* chemical wash animation */

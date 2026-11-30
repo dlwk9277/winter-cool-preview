@@ -8,7 +8,7 @@
 
   /* Preview from admin.html: ?draft uses the owner's saved, unpublished edits */
   if (/[?&]draft\b/.test(location.search)) {
-    try { var d = JSON.parse(localStorage.getItem('wintercool-draft-5-preview')); if (d) S = Object.assign({}, S, d); } catch (e) { /* ignore */ }
+    try { var d = JSON.parse(localStorage.getItem('wintercool-draft-6-preview')); if (d) S = Object.assign({}, S, d); } catch (e) { /* ignore */ }
   }
   var UP = S.uploads || {};
   var img = function (src) { return UP[src] || src; };
@@ -32,8 +32,10 @@
      A photo added in the dashboard is used as it is. If you replace one of these files, replace its -640 copy too. */
   var SMALL = { 'unit-apart': 1200, 'parts-close': 1000, 'mitsubishi': 1200, 'daikin': 896, 'coil-after': 720, 'coil-before': 720, 'coil-foam': 1000, 'coil-rinsed': 1000, 'cover-off': 1000, 'panel': 1000, 'bracket': 720 };
   var SW = { 'coil-after': 480, 'coil-before': 480, 'bracket': 480 };
+  var HERO = 'assets/img/hero-unit.webp';   /* the drawn aircon at the top: see-through background, made by docs/aircon-3d/hero-still.js */
   var MID = { 'unit-apart': 800 };   /* a third, middle size */
   var srcset = function (src) {
+    if (src === HERO && !UP[src]) return 'assets/img/hero-unit-640.webp 640w, ' + HERO + ' 1200w';
     var k = (/^assets\/img\/work\/([a-z-]+)\.webp$/.exec(src || '') || [])[1];
     if (!k || !SMALL[k] || UP[src]) return '';
     var w = SW[k] || 640;
@@ -121,13 +123,31 @@
     var h1 = $('#t-heroTitle'); if (!h1) return;
     var two = h1.textContent.match(/^(.+?(?:[.!?,](?=\s)|[。！？，]))\s*(.+)$/);
     if (two) h1.innerHTML = '<span>' + esc(two[1]) + '</span> <span class="pop">' + esc(two[2]) + '</span>';
+    fitTitle();
   }
 
+  /* English headline: "Walk in." in the widest letters, then "Feel the chill." (on the red block) narrowed until
+     both lines end at the same edge. The words stay the same height; only their width changes (50% to 150%). */
+  function fitTitle() {
+    var h1 = $('#t-heroTitle'), a = h1 && h1.children[0], b = h1 && h1.children[1];
+    if (!a || !b || I.lang === 'zh') { if (b) b.style.fontStretch = ''; return; }
+    var goal = Math.min(a.getBoundingClientRect().width, h1.clientWidth);
+    var lo = 50, hi = 150, mid, i;
+    for (i = 0; i < 9; i++) { mid = (lo + hi) / 2; b.style.fontStretch = mid + '%'; if (b.getBoundingClientRect().width > goal) hi = mid; else lo = mid; }
+    b.style.fontStretch = lo.toFixed(1) + '%';
+  }
+  window.addEventListener('resize', function () { clearTimeout(fitTitle.t); fitTitle.t = setTimeout(fitTitle, 80); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTitle);
+
   /* "1 unit $50" or "3 units and above $30 each" ("Per unit" when the each-price starts at 1) */
+  function rowLabel(r) {
+    var from = Number(r.units);
+    return !r.andUp ? unitWord(from) : from <= 1 ? T('Per unit') : I.lang === 'zh' ? from + '台及以上' : from + ' units and above';
+  }
   function tiles(list) {
     return (list || []).map(function (r) {
-      var from = Number(r.units), label = !r.andUp ? unitWord(from) : from <= 1 ? T('Per unit') : I.lang === 'zh' ? from + '台及以上' : from + ' units and above';
-      return '<li><span class="u">' + esc(label) + '</span><span class="p">' + money(r.price) + '</span>' + (r.andUp && from > 1 ? '<span class="e">' + esc(T('each')) + '</span>' : '') + '</li>';
+      var from = Number(r.units);
+      return '<li><span class="u">' + esc(rowLabel(r)) + '</span><span class="p">' + money(r.price) + '</span>' + (r.andUp && from > 1 ? '<span class="e">' + esc(T('each')) + '</span>' : '') + '</li>';
     }).join('');
   }
 
@@ -207,14 +227,19 @@
     if (set) { if (hero.getAttribute('srcset') !== set) hero.setAttribute('srcset', set); } else hero.removeAttribute('srcset');
     if (hero.getAttribute('src') !== img(S.heroImg)) hero.src = img(S.heroImg);
     hero.alt = T(S.heroAlt || '');
-    var O = p.oneTime || {};
-    $('#pcard').hidden = !(O.rows && O.rows.length);
+    hero.classList.toggle('is-photo', S.heroImg !== HERO);   /* a photo picked in the dashboard gets rounded corners instead of the shadow */
+    var O = p.oneTime || {}, rows = O.rows || [];
+    $('#pcard').hidden = !rows.length;
     $('#pc-brands').textContent = T(O.brands);
-    $('#pc-rows').innerHTML = tiles(O.rows);
-    /* the hand-drawn circle goes on the cheapest price per unit (the deal), whichever row that is */
-    var unit = (O.rows || []).map(function (r) { return r.andUp ? Number(r.price) : Number(r.price) / Number(r.units); });
-    var best = $$('#pc-rows li .p')[unit.indexOf(Math.min.apply(null, unit))];
-    if (best) best.insertAdjacentHTML('beforeend', '<svg class="ring" viewBox="0 0 120 80" preserveAspectRatio="none" aria-hidden="true"><path d="M64 9C33 6 8 18 7 39c-1 21 27 33 58 31 30-2 50-15 48-34C111 17 89 7 57 10" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" pathLength="1"/></svg>');
+    /* the cheapest price per unit (the deal) is the big one, whichever row that is; the others follow in a line each */
+    var unit = rows.map(function (r) { return r.andUp ? Number(r.price) : Number(r.price) / Number(r.units); });
+    var best = unit.indexOf(Math.min.apply(null, unit));
+    $('#pc-rows').innerHTML = rows.length ? [rows[best]].concat(rows.filter(function (r, i) { return i !== best; })).map(function (r, i) {
+      var from = Number(r.units), each = r.andUp && from > 1;
+      /* a longer figure ("$128") is set smaller so it still fits beside its words */
+      var fit = !i && money(r.price).length > 3 ? ' style="--fit:' + (3.1 / money(r.price).length).toFixed(2) + '"' : '';
+      return '<li' + (i ? '' : ' class="best"' + fit) + '><span class="p">' + money(r.price) + '</span> <span class="side">' + (each ? '<span class="e">' + esc(T('each')) + '</span> ' : '') + '<span class="u">' + esc(rowLabel(r)) + '</span></span></li>';
+    }).join('') : '';
 
     drawApart();
 
@@ -295,6 +320,11 @@
     }, { rootMargin: '-45% 0px -50% 0px' });
     ['top-stage', 'apart', 'wash', 'prices', 'book', 'work', 'contact'].forEach(function (id) { var s = document.getElementById(id); if (s) spy.observe(s); });
   }
+
+  /* the cold air only moves while the top of the page is on screen */
+  if (home && 'IntersectionObserver' in window) new IntersectionObserver(function (es) {
+    $('#top-stage').classList.toggle('away', !es[es.length - 1].isIntersecting);
+  }).observe($('.cool'));
 
   /* ---------- Three-line menu: a modal dialog, so Esc, focus and the page behind are handled by the browser ---------- */
   var menu = $('#menu'), opener = $('#menu-open');

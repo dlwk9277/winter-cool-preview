@@ -24,8 +24,8 @@ window.SITE = {
     "quoteTitle": "Work out your price, then book",
     "quoteIntro": "Pick the service and the number of units. Your booking goes to us on WhatsApp."
   },
-  "heroImg": "assets/img/work/mitsubishi.webp",
-  "heroAlt": "Mitsubishi Electric wall aircon above a bedroom door",
+  "heroImg": "assets/img/hero-unit.webp",
+  "heroAlt": "Wall aircon blowing cool air",
   "services": [
     {
       "name": "Aircon servicing",
@@ -135,16 +135,19 @@ window.SITE = {
   },
   "photos": [
     {
-      "src": "assets/img/work/panel.webp",
-      "caption": "Inner cover, washed"
-    },
-    {
-      "src": "assets/img/work/bracket.webp",
-      "caption": "Unit taken down, pipes ready"
+      "src": "assets/img/work/mitsubishi.webp",
+      "caption": "Mitsubishi Electric wall unit",
+      "alt": "Mitsubishi Electric wall aircon above a bedroom door"
     },
     {
       "src": "assets/img/work/daikin.webp",
-      "caption": "Daikin wall unit"
+      "caption": "Daikin wall unit",
+      "alt": "Daikin wall aircon"
+    },
+    {
+      "src": "assets/img/work/bracket.webp",
+      "caption": "Unit taken down, pipes ready",
+      "alt": "Indoor unit taken down, bracket and pipes on the wall"
     }
   ],
   "prices": {

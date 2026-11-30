@@ -8,7 +8,7 @@
 .intro-top, .intro-words, .intro-bar { position: relative; z-index: 2; }
 
 .intro-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: calc(14px + env(safe-area-inset-top)) 16px 0; }
-.intro-wa { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 16px; border-radius: var(--r); background: var(--red); color: var(--blue-dd); font-weight: 800; text-decoration: none; }
+.intro-wa { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 16px; border-radius: var(--r); background: var(--red); color: #fff; font-weight: 800; text-decoration: none; }
 .intro-wa[hidden] { display: none; }
 .intro-wa svg { width: 20px; height: 20px; }
 .curtain .intro-wa:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
@@ -47,7 +47,7 @@
 
 /* behind the intro: no scrolling, and the headline waits to rise until the page opens */
 html.intro-on, html.intro-on body { overflow: hidden; }
-html.intro-on .stage-copy > *, html.intro-on .pcard, html.intro-on .stage-img, html.intro-on .ring path { animation-play-state: paused !important; }
+html.intro-on .stage-in > *, html.intro-on .stage-img, html.intro-on .air * { animation-play-state: paused !important; }
 
 @media (max-height: 500px) {
   .curtain { grid-template-rows: auto minmax(0, 1fr) auto auto; }
