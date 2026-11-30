@@ -1,0 +1,2 @@
+/* Only loaded when JavaScript is off: hide the parts it would fill, so the WhatsApp line shows instead. */
+.sheet, .calc, .pcard-rows, .apart-hint, #t-apartText, #wash, a[href="#wash"], a[href="#work"] { display: none !important; }

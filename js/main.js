@@ -4,15 +4,20 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   document.documentElement.classList.add('js');
+  var home = !!$('#hero-img');   /* this script also runs on contact.html, which has no prices or photos */
 
   /* Preview from admin.html: ?draft uses the owner's saved, unpublished edits */
   if (/[?&]draft\b/.test(location.search)) {
-    try { var d = JSON.parse(localStorage.getItem('wintercool-draft-4')); if (d) S = Object.assign({}, S, d); } catch (e) { /* ignore */ }
+    try { var d = JSON.parse(localStorage.getItem('wintercool-draft-5-preview')); if (d) S = Object.assign({}, S, d); } catch (e) { /* ignore */ }
   }
   var UP = S.uploads || {};
   var img = function (src) { return UP[src] || src; };
   var T = function (s) { return I.t(s); };
   I.setZh(S.zh);
+  /* while previewing a draft, stay in the draft when moving between the two pages */
+  if (/[?&]draft\b/.test(location.search)) $$('a[href^="contact.html"], a[href^="./?back"]').forEach(function (a) {
+    a.setAttribute('href', a.getAttribute('href').replace('contact.html', 'contact.html?draft').replace('./?back', './?draft&back'));
+  });
 
   var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var digits = function (x) { return String(x || '').replace(/\D/g, ''); };
@@ -22,6 +27,23 @@
   var unitWord = function (n) { return I.lang === 'zh' ? n + '台' : n + (Number(n) === 1 ? ' unit' : ' units'); };
   var waLink = function (msg) { return 'https://wa.me/' + digits(S.whatsappNumber) + '?text=' + encodeURIComponent(msg); };
   var P = function () { return S.prices || {}; };
+
+  /* Smaller copies of the built-in photos, so phones download less. [small width, full width]
+     A photo added in the dashboard is used as it is. If you replace one of these files, replace its -640 copy too. */
+  var SMALL = { 'unit-apart': 1200, 'parts-close': 1000, 'mitsubishi': 1200, 'daikin': 896, 'coil-after': 720, 'coil-before': 720, 'coil-foam': 1000, 'coil-rinsed': 1000, 'cover-off': 1000, 'panel': 1000, 'bracket': 720 };
+  var SW = { 'coil-after': 480, 'coil-before': 480, 'bracket': 480 };
+  var MID = { 'unit-apart': 800 };   /* a third, middle size */
+  var srcset = function (src) {
+    var k = (/^assets\/img\/work\/([a-z-]+)\.webp$/.exec(src || '') || [])[1];
+    if (!k || !SMALL[k] || UP[src]) return '';
+    var w = SW[k] || 640;
+    var at = function (n) { return 'assets/img/work/' + k + '-' + n + '.webp ' + n + 'w, '; };
+    return at(w) + (MID[k] ? at(MID[k]) : '') + src + ' ' + SMALL[k] + 'w';
+  };
+  var pic = function (src, alt, sizes, more) {
+    var set = srcset(src);
+    return '<img ' + (set ? 'srcset="' + set + '" sizes="' + sizes + '" ' : '') + 'src="' + esc(img(src)) + '" alt="' + esc(alt) + '"' + (more || '') + ' loading="lazy" decoding="async">';
+  };
 
   /* ---------- Calculator: only the owner's prices. An exact row is a total; an "and above" row is a price for each unit ---------- */
   var calc = { svc: 'oneTime', qty: null }, MAX = 20;
@@ -43,6 +65,9 @@
       var exact = s.rows.filter(function (x) { return !x.andUp && Number(x.units) === n; })[0];
       var tier = s.rows.filter(function (x) { return x.andUp && Number(x.units) <= n; }).sort(function (a, b) { return b.units - a.units; })[0];
       var extra = s.id === 'chem' ? T(s.sub) : '';
+      /* fewer units than the first "and above" price (2 units here): each one costs the 1-unit price. Not listed as its own box */
+      var one = s.rows.filter(function (x) { return !x.andUp && Number(x.units) === 1; })[0];
+      if (!exact && !tier && one && s.rows.some(function (x) { return x.andUp && Number(x.units) > n; })) exact = { price: Number(one.price) * n };
       r.qty = unitWord(n);
       if (exact || tier) {
         r.price = money(exact ? exact.price : Number(tier.price) * n);
@@ -59,10 +84,12 @@
     return r;
   }
   function drawCalc() {
-    var list = services(), s = current();
-    $('#c-service').innerHTML = list.map(function (x) {
+    var list = services(), s = current(), picks = $('#c-service');
+    var picked = picks.contains(document.activeElement) ? document.activeElement.getAttribute('data-svc') : null;
+    picks.innerHTML = list.map(function (x) {
       return '<button type="button" class="opt" data-svc="' + x.id + '" aria-pressed="' + (x.id === s.id) + '"><b>' + esc(T(x.name)) + '</b><small>' + esc(T(x.sub || '')) + '</small></button>';
     }).join('');
+    if (picked !== null) { var again = $('[data-svc="' + picked + '"]', picks); if (again) again.focus({ preventScroll: true }); }
     var q = $('#c-qty'), held = q.contains(document.activeElement) ? document.activeElement.getAttribute('data-step') || document.activeElement.getAttribute('data-qty') : null;
     var gas = s.gas ? s.gas.map(function (g) { return g.type; }) : null;
     if (gas && gas.indexOf(calc.qty) < 0) calc.qty = gas[0];
@@ -91,7 +118,8 @@
     $$('[data-i-aria]').forEach(function (el) { el.setAttribute('aria-label', T(el.dataset.iAria)); });
     Object.keys(S.text || {}).forEach(function (k) { var el = document.getElementById('t-' + k); if (el) el.textContent = T(S.text[k]); });
     /* a two-part headline ("Walk in. Feel the chill.") gets its second part on a red block */
-    var h1 = $('#t-heroTitle'), two = h1.textContent.match(/^(.+?(?:[.!?,](?=\s)|[。！？，]))\s*(.+)$/);
+    var h1 = $('#t-heroTitle'); if (!h1) return;
+    var two = h1.textContent.match(/^(.+?(?:[.!?,](?=\s)|[。！？，]))\s*(.+)$/);
     if (two) h1.innerHTML = '<span>' + esc(two[1]) + '</span> <span class="pop">' + esc(two[2]) + '</span>';
   }
 
@@ -103,7 +131,33 @@
     }).join('');
   }
 
-  var GAUGE = '<svg class="big-ic" aria-hidden="true"><use href="#i-gauge"/></svg>';
+  /* ---------- Taken apart: numbered parts on one photo; picking a part dims the rest ---------- */
+  var part = -1;
+  function pickPart(i) {
+    part = i === part ? -1 : i;
+    $$('#apart-hots .hot').forEach(function (el, n) { el.classList.toggle('on', n === part); });
+    $$('#apart-parts button').forEach(function (b, n) { b.setAttribute('aria-pressed', String(n === part)); });
+  }
+  function drawApart() {
+    var A = S.apart || {}, list = A.parts || [], show = A.on !== false && !!A.img;
+    $('#apart').hidden = !show;
+    $$('a[href="#apart"]').forEach(function (a) { a.hidden = !show; });
+    if (!show) return;
+    var photo = $('#apart-img'), set = srcset(A.img);
+    if (set) { if (photo.getAttribute('srcset') !== set) photo.setAttribute('srcset', set); } else photo.removeAttribute('srcset');
+    if (photo.getAttribute('src') !== img(A.img)) photo.src = img(A.img);
+    photo.alt = T(A.alt || A.title);
+    ['title', 'text', 'button'].forEach(function (k) { var el = $('#t-apart' + k.charAt(0).toUpperCase() + k.slice(1)); el.textContent = T(A[k]); });
+    $('.apart-hint').hidden = !list.length;
+    $('#apart-hots').innerHTML = list.map(function (p, i) {
+      var b = (p.box || []).map(Number);
+      return b.length !== 4 ? '<span class="hot" hidden></span>' : '<span class="hot" data-part="' + i + '" style="left:' + b[0] + '%;top:' + b[1] + '%;width:' + b[2] + '%;height:' + b[3] + '%"><span class="pin">' + (i + 1) + '</span></span>';
+    }).join('');
+    $('#apart-parts').innerHTML = list.map(function (p, i) {
+      return '<li><button type="button" data-part="' + i + '" aria-pressed="false"><span class="pin" aria-hidden="true">' + (i + 1) + '</span><span><b>' + esc(T(p.name)) + '</b><small>' + esc(T(p.text)) + '</small></span></button></li>';
+    }).join('');
+    var keep = part; part = -1; if (keep >= 0 && keep < list.length) pickPart(keep);
+  }
 
   function render() {
     var p = P(), lang = I.lang;
@@ -119,10 +173,11 @@
     $$('[data-wa-number]').forEach(function (el) { el.textContent = waShown; });
     $('#c-wa-li').hidden = !waShown;
     $$('[data-wa]').forEach(function (a) {
-      var m = a.dataset.msg === 'quote-contract' ? 'Hi, I would like a quote for a 1-year servicing contract.'
-        : a.dataset.msg === 'quote-other' ? 'Hi, I would like a quote for installation, checking or repair.'
-        : S.whatsappMessage;
-      a.href = waLink(T(m));
+      var ask = { 'quote-contract': 'Hi, I would like a quote for a 1-year servicing contract.',
+        'quote-repair': 'Hi, I would like a quote for checking or repair.',
+        'quote-install': 'Hi, I would like a quote for a new aircon installation.',
+        apart: (S.apart || {}).message }[a.dataset.msg];
+      a.href = waLink(T(ask || S.whatsappMessage));
       a.hidden = !digits(S.whatsappNumber);
     });
     $('#c-address').textContent = S.address; $('#f-address').textContent = S.address;
@@ -139,8 +194,19 @@
     $('#banner').hidden = !bt; $('#banner-text').textContent = T(S.banner && S.banner.text);
     $('#banner-x').setAttribute('aria-label', T('Close'));
 
+    if (home) renderHome();
+    document.title = home
+      ? (lang === 'zh' ? 'Winter Cool 冷气服务 | 新加坡冷气保养、化学清洗和维修' : 'Winter Cool Air-Con Service | Aircon servicing in Singapore')
+      : (lang === 'zh' ? '联系 Winter Cool 冷气 | 电话和 WhatsApp' : 'Contact Winter Cool Air-Con | Phone and WhatsApp');
+  }
+
+  function renderHome() {
+    var p = P();
     /* hero */
-    $('#hero-img').src = img(S.heroImg); $('#hero-img').alt = T(S.heroAlt || '');
+    var hero = $('#hero-img'), set = srcset(S.heroImg);
+    if (set) { if (hero.getAttribute('srcset') !== set) hero.setAttribute('srcset', set); } else hero.removeAttribute('srcset');
+    if (hero.getAttribute('src') !== img(S.heroImg)) hero.src = img(S.heroImg);
+    hero.alt = T(S.heroAlt || '');
     var O = p.oneTime || {};
     $('#pcard').hidden = !(O.rows && O.rows.length);
     $('#pc-brands').textContent = T(O.brands);
@@ -150,11 +216,7 @@
     var best = $$('#pc-rows li .p')[unit.indexOf(Math.min.apply(null, unit))];
     if (best) best.insertAdjacentHTML('beforeend', '<svg class="ring" viewBox="0 0 120 80" preserveAspectRatio="none" aria-hidden="true"><path d="M64 9C33 6 8 18 7 39c-1 21 27 33 58 31 30-2 50-15 48-34C111 17 89 7 57 10" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" pathLength="1"/></svg>');
 
-    /* services mosaic */
-    $('#svc-list').innerHTML = (S.services || []).map(function (s) {
-      var pic = s.img ? '<img src="' + esc(img(s.img)) + '" alt="' + esc(T(s.alt || '')) + '" loading="lazy">' : GAUGE;
-      return '<li class="rv' + (s.img ? '' : ' noimg') + '">' + pic + '<div class="t"><h3>' + esc(T(s.name)) + '</h3><p>' + esc(T(s.text)) + '</p></div></li>';
-    }).join('');
+    drawApart();
 
     /* before and after: the side-by-side pair, then the three step photos */
     var C = S.compare || {}, pair = !!(C.before && C.after);
@@ -163,10 +225,10 @@
     $$('a[href="#wash"]').forEach(function (a) { a.hidden = !(steps.length || pair); });
     $('#ba').hidden = !pair;
     $('#ba').innerHTML = !pair ? '' : '<div class="ba-pair">' + [['before', 'Before', 'Aircon coil before cleaning'], ['after', 'After', 'Aircon coil after cleaning']].map(function (x) {
-      return '<figure><img src="' + esc(img(C[x[0]])) + '" width="720" height="1200" alt="' + esc(T(x[2])) + '" loading="lazy"><figcaption class="lbl">' + esc(T(x[1])) + '</figcaption></figure>';
+      return '<figure>' + pic(C[x[0]], T(x[2]), '(min-width: 752px) 357px, 50vw', ' width="720" height="1200"') + '<figcaption class="lbl">' + esc(T(x[1])) + '</figcaption></figure>';
     }).join('') + '</div>' + (C.caption ? '<p>' + esc(T(C.caption)) + '</p>' : '');
     $('#wash-list').innerHTML = steps.map(function (s) {
-      return '<li class="rv"><figure><div class="ph"><img src="' + esc(img(s.img)) + '" alt="" loading="lazy"></div><figcaption><h3>' + esc(T(s.title)) + '</h3><p>' + esc(T(s.text)) + '</p></figcaption></figure></li>';
+      return '<li><figure><div class="ph">' + pic(s.img, T(s.alt || s.title || 'Winter Cool job photo'), '(min-width: 720px) 33vw, 100vw') + '</div><figcaption><h3>' + esc(T(s.title)) + '</h3><p>' + esc(T(s.text)) + '</p></figcaption></figure></li>';
     }).join('');
 
     /* price sheet */
@@ -175,48 +237,51 @@
     $('#p-contract').textContent = cp ? (isNaN(cp) ? cp : money(cp)) : T('Ask for a quote');
     $('#p-contract-note').textContent = T(p.contract && p.contract.note);
     $('#p-other').innerHTML = tiles(p.other && p.other.rows); $('#p-other-note').textContent = T(p.other && p.other.note);
+    (S.services || []).forEach(function (s, i) {
+      var d = $('#p-d' + i), n = $('#p-n' + i);
+      if (d) d.textContent = T(s.text);
+      if (n) n.textContent = T(s.name);
+    });
+    /* a price row with no prices is left out */
+    [['#p-onetime', O.rows], ['#p-chem', (p.chem || {}).rows], ['#p-gas', p.gas], ['#p-other', (p.other || {}).rows]].forEach(function (x) {
+      $(x[0]).closest('.srow').hidden = !(x[1] && x[1].length);
+    });
     $('#p-chem').innerHTML = tiles(p.chem && p.chem.rows); $('#p-chem-note').textContent = T(p.chem && p.chem.note);
     $('#p-chem-time').textContent = T(p.chem && p.chem.time);
     $('#p-gas').innerHTML = (p.gas || []).map(function (g) { return '<li><span class="u">' + esc(g.type) + '</span><span class="p">' + range(g.min, g.max) + '</span></li>'; }).join('');
-    $('#p-quote-note').textContent = T(p.quoteNote);
 
     /* promotions and photos */
     var promos = (S.promos || []).filter(function (x) { return x.title || x.text; });
     $('#promos').hidden = !promos.length;
     $('#promo-list').innerHTML = promos.map(function (x) {
-      return '<li>' + (x.img ? '<img src="' + esc(img(x.img)) + '" alt="" loading="lazy">' : '') + '<div><h3>' + esc(T(x.title)) + '</h3><p>' + esc(T(x.text)) + '</p></div></li>';
+      return '<li>' + (x.img ? '<img src="' + esc(img(x.img)) + '" alt="' + esc(T(x.title || 'Promotions')) + '" loading="lazy">' : '') + '<div><h3>' + esc(T(x.title)) + '</h3><p>' + esc(T(x.text)) + '</p></div></li>';
     }).join('');
     var shots = S.photos || [];
     $('#work').hidden = !shots.length;
     $$('a[href="#work"]').forEach(function (a) { a.hidden = !shots.length; });
     $('#shots').innerHTML = shots.map(function (x) {
-      return '<li class="rv"><figure><img src="' + esc(img(x.src)) + '" alt="" loading="lazy">' + (x.caption ? '<figcaption>' + esc(T(x.caption)) + '</figcaption>' : '') + '</figure></li>';
+      return '<li><figure>' + pic(x.src, T(x.alt || x.caption || 'Winter Cool job photo'), '(min-width: 720px) 370px, 100vw') + (x.caption ? '<figcaption>' + esc(T(x.caption)) + '</figcaption>' : '') + '</figure></li>';
     }).join('');
 
-    $('#q-err').textContent = '';
+    ['name', 'phone', 'date'].forEach(function (k) { fieldError(k, ''); });
+    $('#book-form').elements.date.min = today();
     drawCalc();
-    document.title = lang === 'zh' ? 'Winter Cool 冷气服务 | 新加坡冷气保养、化学清洗和维修' : 'Winter Cool Air-Con Service | Aircon servicing, chemical wash and repair in Singapore';
-    reveal();
-    drawn = true;
   }
+
+  /* ---------- Booking form errors: each one sits right under its box ---------- */
+  function fieldError(k, message) {
+    var f = $('#book-form').elements[k], p = $('#e-' + k);
+    p.textContent = message;
+    if (message) { f.setAttribute('aria-invalid', 'true'); f.setAttribute('aria-describedby', p.id); }
+    else { f.removeAttribute('aria-invalid'); f.removeAttribute('aria-describedby'); }
+  }
+  /* today on the visitor's own clock, as 2026-01-31 */
+  function today() { var d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
 
   function sget(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
 
-  /* ---------- Motion: reveal once, transform and opacity only ---------- */
-  var drawn = false; /* after the first draw (language switch) show new items at once, no second fade */
-  var io = 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches
-    ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' }) : null;
-  function reveal() {
-    $$('.rv:not(.in)').forEach(function (el, i) {
-      if (!io || drawn) { el.style.transition = drawn ? 'none' : ''; el.classList.add('in'); return; }
-      var sib = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
-      if (el.tagName === 'LI') el.style.transitionDelay = Math.min(sib, 5) * 70 + 'ms';
-      io.observe(el);
-    });
-  }
-
   /* Highlight the section you are in (menu and desktop nav) */
-  if ('IntersectionObserver' in window) {
+  if (home && 'IntersectionObserver' in window) {
     var links = $$('.menu-nav a, .nav a');
     var spy = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
@@ -228,7 +293,7 @@
         });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['top-stage', 'services', 'wash', 'prices', 'book', 'work', 'contact'].forEach(function (id) { var s = document.getElementById(id); if (s) spy.observe(s); });
+    ['top-stage', 'apart', 'wash', 'prices', 'book', 'work', 'contact'].forEach(function (id) { var s = document.getElementById(id); if (s) spy.observe(s); });
   }
 
   /* ---------- Three-line menu: a modal dialog, so Esc, focus and the page behind are handled by the browser ---------- */
@@ -243,19 +308,54 @@
   /* ---------- Events ---------- */
   $$('[data-lang]').forEach(function (b) { b.addEventListener('click', function () { if (b.dataset.lang === I.lang) return; I.set(b.dataset.lang); render(); }); });
   $('#banner-x').addEventListener('click', function () { try { sessionStorage.setItem('wc-banner', S.banner.text); } catch (e) { /* ignore */ } $('#banner').hidden = true; });
+  if (home) homeEvents();
+  render();
+
+  function homeEvents() {
+  ['#apart-parts', '#apart-hots'].forEach(function (box) {
+    $(box).addEventListener('click', function (e) {
+      var b = e.target.closest('[data-part]'); if (!b) return;
+      pickPart(Number(b.getAttribute('data-part')));
+      /* picked from the list with the photo mostly off screen: bring the photo back */
+      var photo = $('#apart-photo'), r = photo.getBoundingClientRect(), top = Math.max(0, $('.mast').getBoundingClientRect().bottom);
+      var dock = $('.dock'), floor = dock.getClientRects().length ? dock.getBoundingClientRect().top : innerHeight;
+      if (part >= 0 && Math.min(r.bottom, floor) - Math.max(r.top, top) < r.height * .6) photo.scrollIntoView({ block: 'nearest' });
+    });
+  });
+  /* "Work out my price" in the list picks that service in the calculator */
+  $('#prices').addEventListener('click', function (e) {
+    var a = e.target.closest('[data-calc]'); if (!a) return;
+    e.preventDefault();
+    calc.svc = a.getAttribute('data-calc'); calc.qty = null; drawCalc();
+    var step = $('#c-qty-wrap'), to = step.hidden ? $('.result') : step, key = $('button:not([aria-disabled="true"])', step) || $('#r-wa');
+    key.focus({ preventScroll: true });
+    to.scrollIntoView({ block: 'start' });
+  });
   $('#c-service').addEventListener('click', function (e) { var b = e.target.closest('[data-svc]'); if (!b) return; calc.svc = b.dataset.svc; calc.qty = null; drawCalc(); });
   $('#c-qty').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b || b.getAttribute('aria-disabled') === 'true') return;
     calc.qty = b.dataset.step ? Number(calc.qty) + Number(b.dataset.step) : b.dataset.qty; drawCalc();
   });
 
+  $('#book-form').addEventListener('input', function (e) { if (e.target.getAttribute('aria-invalid')) fieldError(e.target.name, ''); });
   $('#book-form').addEventListener('submit', function (e) {
     e.preventDefault();
-    var f = e.target, err = $('#q-err'), name = f.name.value.trim(), phone = f.phone.value.trim();
-    f.name.removeAttribute('aria-invalid'); f.phone.removeAttribute('aria-invalid');
-    if (!name) { f.name.setAttribute('aria-invalid', 'true'); err.textContent = T('Please enter your name.'); f.name.focus(); return; }
-    if (digits(phone).length < 8) { f.phone.setAttribute('aria-invalid', 'true'); err.textContent = T('Please enter a mobile number we can reply to.'); f.phone.focus(); return; }
-    err.textContent = '';
+    var f = e.target, name = f.elements.name.value.trim(), phone = f.phone.value.trim(), first = null;
+    f.date.min = today();
+    /* a half-typed date reads as empty but badInput */
+    var oldDate = (f.date.validity && f.date.validity.badInput) || (f.date.value && f.date.value < today());
+    [['name', name ? '' : T('Please enter your name.')],
+      ['phone', digits(phone).length >= 8 ? '' : T('Please enter a mobile number we can reply to.')],
+      ['date', oldDate ? T('Please pick today or a later date.') : '']].forEach(function (x) {
+      fieldError(x[0], x[1]);
+      if (x[1] && !first) first = f.elements[x[0]];
+    });
+    if (first) {
+      /* show the box and the message under it together */
+      first.focus({ preventScroll: true });
+      first.closest('label').scrollIntoView({ block: 'center' });
+      return;
+    }
     var r = result();
     var lines = [T(S.whatsappMessage),
       T('Service') + ': ' + r.svc + (r.qty ? ', ' + r.qty : ''),
@@ -267,5 +367,5 @@
     window.open(waLink(lines.join('\n')), '_blank', 'noopener');
   });
 
-  render();
+  }
 })();

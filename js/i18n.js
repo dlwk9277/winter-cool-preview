@@ -6,12 +6,12 @@
     "Prices": "价格", "Price calculator": "价格计算", "Our work": "我们的工作", "Contact": "联系", "Book now": "立即预约",
     "Book on WhatsApp": "WhatsApp 预约", "WhatsApp us": "WhatsApp 联系我们", "WhatsApp": "WhatsApp", "Call": "致电", "Close": "关闭",
     "Menu": "菜单", "Main": "主导航", "Footer": "页脚", "How to book": "预约步骤", ".": "。",
-    "Work out your price": "计算您的价格", "On this page": "本页内容", "Free preview made by Jie Builds.": "由 Jie Builds 制作的免费预览。",
+    "Work out your price": "计算您的价格", "On this page": "本页内容",
     /* hero and guide */
     "Walk in. Feel the chill.": "一进门，透心凉。",
     "Price first. See it before you book.": "价格先看清楚，再预约。",
     "Chemical wash animation": "化学清洗动画", "Skip": "跳过",
-    "Swipe up to wash it": "上滑开始清洗", "Scroll to wash it": "滚动开始清洗", "Tap to play": "点击播放",
+    "Swipe up to wash it": "上滑开始清洗", "Scroll to wash it": "滚动开始清洗", "Loading…": "加载中…",
     "Dirty aircon?": "冷气脏了？", "Clean and cold": "干净又清凉",
     "Illustration of a chemical wash.": "化学清洗示意动画。",
     "Aircon servicing, chemical wash, gas top-up, repair and new installation across Singapore.": "全新加坡提供冷气保养、化学清洗、加气、维修和新冷气安装。",
@@ -24,13 +24,26 @@
     "R22, R410 and R32, when the air is no longer cold.": "冷气不够冷时，加 R22、R410、R32 气体。",
     "We find the fault and tell you the price before we fix it.": "先找出故障，并在维修前告诉您价格。",
     "Supply and fit a new unit. Ask us for a quote.": "供应并安装新冷气。请询问报价。",
+    /* taken apart */
+    "Taken apart, part by part": "一件一件拆开看",
+    "A real photo from our work: the four main parts of a wall aircon.": "我们工作中的真实照片：壁挂冷气的四个主要部分。",
+    "Tap a name to see it.": "点名称即可查看。", "Ask which clean you need": "咨询需要哪种清洗",
+    "Hi, which cleaning does my aircon need?": "你好，我的冷气需要哪一种清洗？",
+    "Air outlet": "出风口", "Flaps here aim the cool air.": "导风叶在这里控制冷风方向。",
+    "Fan roller": "风轮", "Spins to blow air into your room.": "转动时把风送进房间。",
+    "Back casing": "后壳", "The body that holds the unit on your wall.": "固定在墙上的机身。",
+    "Cooling coil": "冷凝管", "Takes the heat out of the room air.": "带走室内空气里的热量。",
+    "Services and prices": "服务和价格", "Work out my price": "计算我的价格",
+    "Hi, I would like a quote for checking or repair.": "你好，我想询问检查或维修的报价。",
+    "Hi, I would like a quote for a new aircon installation.": "你好，我想询问安装新冷气的报价。",
     /* before and after */
     "Before and after: chemical wash": "清洗前后：化学清洗",
     "Real photos from our jobs. This is what a chemical wash looks like.": "我们工作中的真实照片。化学清洗就是这样做的。",
     "Before": "清洗前", "During": "清洗中", "After": "清洗后",
     "Cooling coil, before and after cleaning.": "冷凝管清洗前和清洗后。",
     "Aircon coil before cleaning": "清洗前的冷凝管", "Aircon coil after cleaning": "清洗后的冷凝管",
-    "Take it apart": "拆开冷气", "Covers and trays come off and get washed.": "外壳和水盘拆下来清洗。",
+    "Take it apart": "拆开冷气", "The parts come off so they can be washed.": "把零件拆下来清洗。",
+    "Fan roller, back casing and cooling coil laid out after being taken apart": "拆开后摆好的风轮、后壳和冷凝管",
     "Chemical on the coil": "冷凝管上药水", "The foam lifts the dirt out of the coil.": "泡沫把冷凝管里的污垢带出来。",
     "Rinse it clean": "冲洗干净", "We rinse the coil until the fins are clear.": "冲洗冷凝管，直到散热片干净。",
     /* price list */
@@ -54,7 +67,7 @@
     "Your details": "您的资料", "Your name": "您的姓名", "Mobile number": "手机号码",
     "Address or area": "地址或地区", "Preferred date": "希望日期", "Anything else?": "还有其他需要吗？", "(optional)": "（选填）",
     "Opens WhatsApp to": "将打开 WhatsApp 发送到", "We only use your details to reply to you.": "我们只会用您的资料回复您。",
-    "Please enter your name.": "请输入您的姓名。", "Please enter a mobile number we can reply to.": "请输入我们可以回复的手机号码。",
+    "Please enter your name.": "请输入您的姓名。", "Please pick today or a later date.": "请选择今天或之后的日期。", "Winter Cool job photo": "Winter Cool 工作照片", "Please enter a mobile number we can reply to.": "请输入我们可以回复的手机号码。",
     "Service": "服务", "Price on website": "网站价格",
     "Send this on WhatsApp": "用 WhatsApp 发送", "Or fill in your details and we reply with a time.": "或填写您的资料，我们会回复上门时间。", "Open in Google Maps": "在谷歌地图打开",
     /* gallery and contact */
@@ -62,7 +75,9 @@
     "Mitsubishi Electric wall unit": "Mitsubishi Electric 壁挂冷气", "Coil after rinsing": "冲洗后的冷凝管", "Daikin wall unit": "Daikin 壁挂冷气",
     "Unit taken down, pipes ready": "冷气已拆下，管线准备好", "Parts off for washing": "拆下零件清洗", "Inner cover, washed": "清洗好的内盖",
     "Chemical foam on the coil": "冷凝管上的化学泡沫",
-    "Contact us": "联系我们", "Address": "地址", "Areas": "服务地区", "Opening hours": "营业时间",
+    "Indoor unit fully taken apart": "室内机完全拆开", "Aircon indoor unit taken apart on a floor mat: air outlet, fan roller, back casing and cooling coil": "拆开放在垫子上的冷气室内机：出风口部件、风轮、后壳和冷凝管",
+    "Contact us": "联系我们", "Call the office, or message our mobile on WhatsApp.": "致电办公室，或用 WhatsApp 发信息到我们的手机。",
+    "Office, for calls": "办公室电话", "Call the office": "致电办公室", "Mobile, for WhatsApp": "手机（WhatsApp）", "Message on WhatsApp": "发 WhatsApp 信息", "Address": "地址", "Areas": "服务地区", "Opening hours": "营业时间",
     "We serve all of Singapore.": "我们服务全新加坡。",
     /* photo descriptions */
     "Mitsubishi Electric wall aircon above a bedroom door": "卧室门上方的 Mitsubishi Electric 壁挂冷气",
@@ -102,6 +117,7 @@
   var saved = null;
   try { saved = localStorage.getItem("wc-lang"); } catch (e) {}
   lang = param || (saved === "zh" || saved === "en" ? saved : (/^zh/i.test(navigator.language) ? "zh" : "en"));
+  if (param) { try { localStorage.setItem("wc-lang", param); } catch (e) {} } /* the other page opens in the same language */
   function t(s) { if (lang !== "zh" || s == null) return s; var k = String(s).trim(); return (zh[k] || builtin[k] || s); }
   window.I18N = {
     builtin: builtin,

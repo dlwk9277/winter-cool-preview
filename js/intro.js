@@ -1,21 +1,26 @@
 /* The 5-second chemical wash intro: a short video that opens into the page.
-   Shows every time the page is opened and waits for the visitor: a swipe, scroll or tap plays it,
+   Shows every time the page is opened and waits for the visitor: one swipe (or scroll, or tap) plays it,
    so nobody misses the start. A second swipe or tap, Skip or Esc closes it.
    The whole video is downloaded while the visitor looks at the first picture, so it doesn't stop half way.
-   If a phone won't start it from a swipe (iPhone Low Power Mode can do this), the button asks for a tap.
-   Only if a tap can't play it either does the softer, less smooth moving picture show instead.
+   Some phones refuse to start video from a swipe (iPhone Low Power Mode, some in-app browsers). On those the
+   same film is drawn frame by frame (assets/intro/frames.bin), which needs no permission, so a swipe is still enough.
    Words and on/off: "intro" in js/config.js. Files: assets/intro/ (made by docs/aircon-3d/intro-video.js). */
 (function () {
   var el = document.getElementById('intro');
   if (!el) return;
   var S = window.SITE || {}, I = window.I18N, cfg = S.intro || {}, root = document.documentElement;
-  if (cfg.on === false || !I) { el.parentNode.removeChild(el); return; }
+  /* coming back from the contact page (?back) goes straight to the page; opening or reloading it shows the intro */
+  var back = /[?&]back\b/.test(location.search);
+  if (back) { try { history.replaceState(null, '', location.href.replace(/([?&])back\b&?/, '$1').replace(/[?&](?=#|$)/, '')); } catch (e) { /* ignore */ } }
+  if (cfg.on === false || !I || back) { el.parentNode.removeChild(el); return; }
 
   var video = document.getElementById('intro-video'), cap = document.getElementById('intro-cap'), bar = document.getElementById('intro-bar');
-  var go = document.getElementById('intro-go'), skip = document.getElementById('intro-skip');
+  var go = document.getElementById('intro-go'), skip = document.getElementById('intro-skip'), chat = el.querySelector('.intro-wa');
+  /* taps on the WhatsApp button open WhatsApp; they don't play or close the intro */
+  var onChat = function (n) { return !!chat && chat.contains(n); };
   var FROM = [0, .8, 1.7, 3.35, 4.2];   // second of the video where each caption starts
   var CHILL = 4.5, OPEN = 4.93;          // cold air fills the screen, then the page opens
-  var over = false, raf = 0, wait = 0, cap0 = -1, hushed = [], picture = null, began = 0, backing = false;
+  var over = false, raf = 0, wait = 0, cap0 = -1, hushed = [], film = null, began = 0, backing = false, loading = null;
   var playing = false, started = 0, touchY = null, wheelAt = -1e9, held = '';
   var FILE = 'assets/intro/wash.mp4';
   var PATIENCE = 12000;                  // longest wait for a weak signal before the page opens anyway
@@ -47,7 +52,8 @@
   }
   function tick() {
     if (over) return;
-    var at = picture ? (performance.now() - began) / 1000 : video.currentTime;
+    var at = film ? (performance.now() - began) / 1000 : video.currentTime;
+    if (film) film.draw(at);
     caption(at);
     bar.style.transform = 'scaleX(' + Math.min(1, at / OPEN).toFixed(3) + ')';
     if (at >= CHILL) el.classList.add('chill');
@@ -70,39 +76,79 @@
     el.classList.add('out');
     setTimeout(function () {
       if (el.parentNode) el.parentNode.removeChild(el);
-      if (picture) URL.revokeObjectURL(picture.src);
+      if (film) film.drop();
       if (held) URL.revokeObjectURL(held);
     }, 700);
   }
 
-  /* The video was refused or cannot be read: show the same five seconds as an animated picture,
-     which battery savers leave alone. Fetched fresh into memory so it always starts at the beginning. */
+  /* frames.bin: number of frames, each frame's size, then the pictures one after another */
+  function frames() {
+    return loading || (loading = fetch('assets/intro/frames.bin')
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+      .then(function (buf) {
+        var head = new DataView(buf), n = head.getUint32(0, true), at = 4 + 4 * n, list = [], i, size;
+        for (i = 0; i < n; i++) { size = head.getUint32(4 + 4 * i, true); list.push(new Blob([new Uint8Array(buf, at, size)], { type: 'image/webp' })); at += size; }
+        return list;
+      }));
+  }
+  function decode(blob) {
+    if (window.createImageBitmap) return createImageBitmap(blob);
+    return new Promise(function (yes, no) {
+      var img = new Image(), url = URL.createObjectURL(blob);
+      img.onload = function () { URL.revokeObjectURL(url); yes(img); };
+      img.onerror = no;
+      img.src = url;
+    });
+  }
+  /* draws the frames on a canvas, unpacking only the next half second so the phone's memory stays low */
+  function projector(list) {
+    var canvas = document.createElement('canvas'), g, got = {}, asked = {}, shown = -1, AHEAD = 15;
+    canvas.width = 540; canvas.height = 720; canvas.setAttribute('aria-hidden', 'true');
+    g = canvas.getContext('2d');
+    function need(i) {
+      if (i >= list.length) return Promise.resolve();
+      return asked[i] || (asked[i] = decode(list[i]).then(function (b) { if (i < shown || over) { if (b.close) b.close(); } else got[i] = b; }));
+    }
+    function draw(at) {
+      var want = Math.min(list.length - 1, Math.floor(at * 30)), i, k;
+      for (i = want; i < want + AHEAD; i++) need(i).catch(function () {});
+      for (i = want; i > shown && !got[i]; i--) { /* the newest unpacked frame that is due */ }
+      if (i > shown) {
+        shown = i; g.drawImage(got[i], 0, 0, 540, 720);
+        for (k in got) if (+k < shown) { if (got[k].close) got[k].close(); delete got[k]; }
+      }
+    }
+    return {
+      canvas: canvas, draw: draw,
+      first: function () { var a = [], i; for (i = 0; i < AHEAD; i++) a.push(need(i)); return Promise.all(a); },
+      drop: function () { for (var k in got) if (got[k].close) got[k].close(); got = {}; }
+    };
+  }
+  /* The video was refused or cannot be read: show the same five seconds from the frames */
   function backup() {
     if (over || backing) return;
     backing = true;
     video.pause();
     patience(PATIENCE);
-    fetch('assets/intro/wash.webp')
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); })
-      .then(function (b) {
+    el.classList.add('loading');
+    goWords.textContent = t('Loading…');
+    frames().then(function (list) {
+      if (over) return;
+      var p = projector(list);
+      return p.first().then(function () {
         if (over) return;
-        var img = new Image();
-        img.alt = ''; img.width = 405; img.height = 540;
-        img.onload = function () {
-          if (over) return;
-          picture = img;
-          video.parentNode.replaceChild(img, video);
-          began = performance.now();
-          run(8000);
-        };
-        img.onerror = done;
-        img.src = URL.createObjectURL(b);
-      })
-      .catch(done);
+        film = p;
+        video.parentNode.replaceChild(p.canvas, video);
+        el.classList.remove('loading');
+        began = performance.now();
+        film.draw(0);
+        run(8000);
+      });
+    }).catch(done);
   }
 
-  /* the visitor's first swipe, scroll or tap (tapped: a tap, click or key press) */
-  function play(tapped) {
+  /* the visitor's first swipe, scroll or tap */
+  function play() {
     if (over || playing) return;
     playing = true; started = performance.now();
     el.classList.add('playing');
@@ -112,50 +158,38 @@
     if (!video.src) video.src = FILE;      // swiped before the download finished
     if (video.error) return backup();
     var p = video.play();
-    if (p && p.then) p.then(function () { if (!backing) run(8000); }, function (err) {
-      if (over) return;
-      if (!tapped && err && err.name === 'NotAllowedError') askTap(); else backup();
-    });
-  }
-  /* the phone wants a real tap before it plays video: ask for one, the real video is far smoother */
-  function askTap() {
-    playing = false;
-    clearTimeout(wait); cancelAnimationFrame(raf);
-    el.classList.remove('playing');
-    go.disabled = false;
-    el.classList.add('tap');
-    goWords.textContent = t('Tap to play');
+    if (p && p.then) p.then(function () { if (!backing) run(8000); }, function () { if (!over) backup(); });
   }
   /* a swipe or tap: the first one plays, the next one closes */
-  function act(tapped) {
-    if (!playing) play(tapped);
+  function act() {
+    if (!playing) play();
     else if (performance.now() - started > 350) done();
   }
   function key(e) {
     if (e.key === 'Escape') return done();
-    if (e.altKey || e.ctrlKey || e.metaKey || e.target === skip) return;
+    if (e.altKey || e.ctrlKey || e.metaKey || e.target === skip || onChat(e.target)) return;
     if (['ArrowDown', 'PageDown', 'Enter', ' '].indexOf(e.key) < 0) return;
     e.preventDefault();
-    if (!e.repeat) act(true);
+    if (!e.repeat) act();
   }
 
-  el.addEventListener('click', function (e) { if (skip.contains(e.target)) done(); else act(true); });
+  el.addEventListener('click', function (e) { if (onChat(e.target)) return; if (skip.contains(e.target)) done(); else act(); });
   el.addEventListener('wheel', function (e) {
     if (e.ctrlKey) return;
     /* one trackpad flick sends many events: only a scroll after a pause counts as the next one */
     var isNew = e.timeStamp - wheelAt > 220;
     wheelAt = e.timeStamp;
-    if (isNew) act(false);
+    if (isNew) act();
   }, { passive: true });
   /* swipes count when the finger lifts: iPhones only let video start from there */
   el.addEventListener('touchstart', function (e) { touchY = e.touches.length === 1 ? e.touches[0].clientY : null; }, { passive: true });
   el.addEventListener('touchend', function (e) {
-    if (touchY === null || skip.contains(e.target)) return;
+    if (touchY === null || skip.contains(e.target) || onChat(e.target)) return;
     var moved = Math.abs(e.changedTouches[0].clientY - touchY);
     touchY = null;
     if (moved < 10) return;          // a tap: the click that follows handles it
     if (e.cancelable) e.preventDefault();
-    act(false);
+    act();
   });
   window.addEventListener('keydown', key);
   video.addEventListener('playing', function () { if (playing && !backing) run(8000); });
@@ -176,8 +210,16 @@
         held = URL.createObjectURL(new Blob([b], { type: 'video/mp4' }));
         video.src = held;
         video.load();
+        rehearse();
       })
       .catch(function () { if (!over && !video.src) video.src = FILE; });
+  }
+  /* Try the video silently while the visitor is still on the first picture. A phone that refuses (battery saver)
+     will refuse the swipe too, so fetch the frames now and the swipe plays them without a wait. */
+  function rehearse() {
+    var p = video.play();
+    if (p && p.then) p.then(function () { if (!playing && !over) { video.pause(); video.currentTime = 0; } },
+      function (err) { if (!over && err && err.name === 'NotAllowedError') frames().catch(function () { loading = null; }); });
   }
   video.muted = true;
   video.poster = 'assets/intro/poster.webp';
