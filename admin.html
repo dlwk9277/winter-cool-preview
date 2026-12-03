@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Winter Cool: edit website</title>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/favicon-96.png" sizes="96x96" type="image/png">
+<link rel="icon" href="assets/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>
+:root { --navy:#011f5e; --blue:#02318d; --sky:#02318d; --soft:#f2f4f7; --line:#dde2ea; --ink:#0b1630; --muted:#3c4861; --coral:#ff7f79; --bad:#b3261e; --ok:#146c3a; }
+* { box-sizing: border-box; }
+html { scroll-padding-bottom: 200px; }
+body.loading main, body.loading header { visibility: hidden; }
+body { margin: 0; font: 16px/1.45 system-ui, -apple-system, "Segoe UI", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; color: var(--ink); background: var(--soft); padding-bottom: 180px; }
+header { background: #d41829; color: #fff; padding: 8px 16px; }
+.top { display: flex; align-items: center; gap: 12px; max-width: 760px; margin: 0 auto; }
+.top img { width: 104px; height: auto; flex: none; }
+.top > div:not(.lang) { flex: 1; min-width: 0; }
+.top h1 { margin: 0; font-size: 1.1rem; line-height: 1.25; }
+.top p { margin: 0; font-size: .875rem; }
+main { max-width: 760px; margin: 0 auto; padding: 16px; display: grid; gap: 12px; }
+.help { background: #fff; border: 2px solid var(--navy); border-radius: 14px; padding: 14px 16px; }
+.help ol { margin: 6px 0 0; padding-left: 20px; }
+details.sec { background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+details.sec > summary { cursor: pointer; list-style: none; padding: 0 16px; min-height: 56px; display: flex; align-items: center; justify-content: space-between; font-weight: 800; font-size: 1.08rem; color: var(--navy); }
+details.sec > summary::-webkit-details-marker { display: none; }
+details.sec > summary::after { content: "+"; font-size: 1.6rem; font-weight: 400; color: var(--blue); }
+details.sec[open] > summary::after { content: "–"; }
+details.sec > div { padding: 0 16px 16px; }
+details.sec h2 { margin: 18px 0 2px; font-size: 1rem; color: var(--navy); }
+.note { margin: 0 0 10px; color: var(--muted); font-size: .92rem; }
+label.f { display: grid; gap: 4px; margin-bottom: 12px; font-weight: 600; font-size: .92rem; }
+input[type=text], input[type=number], input[type=tel], input[type=password], textarea { width: 100%; font: inherit; font-size: 16px; padding: 10px 12px; border: 2px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); min-height: 44px; }
+textarea { min-height: 76px; resize: vertical; field-sizing: content; }
+input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--bad); box-shadow: 0 0 0 2px var(--bad); }
+input:focus-visible, textarea:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 1px; }
+.item { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #f9fcff; }
+.grid { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
+.grid label { display: grid; gap: 3px; font-size: .8rem; font-weight: 600; color: var(--muted); }
+.money { position: relative; display: block; }
+.money::before { content: "$"; position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--muted); font-weight: 700; pointer-events: none; }
+.money input { padding-left: 24px; }
+.chk { display: flex; align-items: center; gap: 10px; font-weight: 600; min-height: 44px; margin-bottom: 8px; }
+.chk input { width: 22px; height: 22px; accent-color: var(--blue); }
+button { font: inherit; cursor: pointer; border-radius: 10px; min-height: 44px; padding: 0 16px; border: 2px solid var(--navy); background: #fff; color: var(--navy); font-weight: 700; }
+button.primary { background: var(--navy); color: #fff; }
+button.small { min-width: 44px; min-height: 44px; padding: 0 12px; font-size: .9rem; }
+button.del { border-color: var(--bad); color: var(--bad); margin-top: 8px; }
+button:disabled { opacity: .4; cursor: default; }
+.lang { flex: none; display: inline-flex; gap: 2px; padding: 2px; border: 2px solid var(--line); border-radius: 10px; background: #fff; }
+.lang button { min-width: 44px; min-height: 44px; padding: 0 10px; border: 0; border-radius: 7px; white-space: nowrap; }
+.lang button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+@media (max-width: 480px) { .top { flex-wrap: wrap; } .top > div:not(.lang) { order: 3; flex-basis: 100%; } .top .lang { margin-left: auto; } }
+.row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.ph { display: grid; grid-template-columns: 84px 1fr; gap: 12px; align-items: start; margin-bottom: 10px; }
+.ph img { width: 84px; height: 84px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); background: var(--soft); }
+.ph button { margin-top: 6px; }
+.link { word-break: break-all; font-size: .88rem; color: var(--blue); background: var(--soft); padding: 8px 10px; border-radius: 8px; margin: 0 0 12px; }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 2px solid var(--navy); padding: 8px 16px calc(10px + env(safe-area-inset-bottom)); }
+.bar > div { max-width: 760px; margin: 0 auto; display: flex; gap: 8px; flex-wrap: wrap; }
+.bar button { flex: 1 1 40%; min-height: 44px; }
+.bar #b-reset { flex: 1 1 100%; min-height: 44px; border-width: 1px; font-weight: 600; }
+#msg { max-width: 760px; margin: 0 auto 6px; font-size: .9rem; color: var(--ok); min-height: 1.2em; font-weight: 600; }
+#msg.bad { color: var(--bad); }
+#msg:empty { display: none; }
+code { background: var(--soft); padding: 1px 5px; border-radius: 5px; }
+#lock { position: fixed; inset: 0; background: var(--navy); display: grid; place-items: center; padding: 20px; z-index: 10; }
+#lock[hidden] { display: none; }
+#lock form { background: #fff; border-radius: 18px; padding: 24px; width: min(360px, 100%); display: grid; gap: 12px; }
+#lock img { width: 120px; height: auto; margin: 0 auto; border-radius: 6px; }
+#lock .lang { justify-self: center; }
+#lock h2 { margin: 0; text-align: center; font-size: 1.2rem; color: var(--navy); }
+#lock .err { color: var(--bad); font-weight: 600; min-height: 1.2em; margin: 0; text-align: center; }
+</style>
+</head>
+<body class="loading">
+
+<div id="lock" hidden>
+  <form id="lockf">
+    <img src="assets/img/logo.webp" width="600" height="436" alt="Winter Cool Air-Con Service">
+    <h2 id="l-title">Winter Cool dashboard</h2>
+    <label class="f"><span id="l-label">Enter your PIN</span><input type="password" id="pin" inputmode="numeric" autocomplete="current-password"></label>
+    <p class="err" id="l-err" role="alert"></p>
+    <button class="primary" type="submit" id="l-btn">Open</button>
+    <div class="lang" role="group" aria-label="Language / 语言"><button type="button" data-lang="en">EN</button><button type="button" data-lang="zh" lang="zh-Hans">中文</button></div>
+  </form>
+</div>
+
+<header>
+  <div class="top">
+    <img src="assets/img/logo-header.webp" width="360" height="222" alt="">
+    <div><h1 id="h-title">Winter Cool: edit website</h1><p id="h-sub"></p></div>
+    <div class="lang" role="group" aria-label="Language / 语言"><button type="button" data-lang="en">EN</button><button type="button" data-lang="zh" lang="zh-Hans">中文</button></div>
+  </div>
+</header>
+<main>
+  <div class="help" id="help"><strong>How to update the website</strong><ol><li>Open a section and change what you need. It saves in this browser as you type.</li><li>Press <b>Preview</b> to see your changes on the real website.</li><li>Press <b>Download update</b>. Unzip it into the website folder, replace the files, then upload the folder to your host again.</li></ol></div>
+  <details class="sec" id="s-prices" open><summary>Prices</summary></details>
+  <details class="sec" id="s-promo"><summary>Banner and promotions</summary></details>
+  <details class="sec" id="s-contact"><summary>Contact details</summary></details>
+  <details class="sec" id="s-text"><summary>Website words and photos</summary></details>
+  <details class="sec" id="s-apart"><summary>"Taken apart" photo</summary></details>
+  <details class="sec" id="s-photos"><summary>Our work photos</summary></details>
+  <details class="sec" id="s-zh"><summary>Chinese wording (中文)</summary></details>
+  <details class="sec" id="s-pin"><summary>Change PIN</summary></details>
+  <div class="help" id="more"></div>
+</main>
+
+<div class="bar">
+  <p id="msg" role="status"></p>
+  <div>
+    <button class="primary" id="b-prev" type="button">Preview</button>
+    <button class="primary" id="b-zip" type="button">Download update (.zip)</button>
+    <button id="b-reset" type="button">Undo all changes</button>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script>
+(() => {
+  const KEY = 'wintercool-draft-6', LKEY = 'wc-admin-lang', UKEY = 'wc-admin-unlocked', $ = s => document.querySelector(s);
+
+  /* Light PIN check. Not real security: the hash is in js/config.js, which anyone can open. */
+  const hash = s => { let h1 = 0xdeadbeef, h2 = 0x41c6ce57; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); } h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909); return String(4294967296 * (2097151 & h2) + (h1 >>> 0)); };
+
+  const T = {
+    en: {
+      title: 'Winter Cool: edit website', sub: 'Change the boxes. Nothing goes live until step 3.',
+      helpH: 'How to update the website',
+      h1: 'Open a section and change what you need. It saves in this browser as you type.',
+      h2: 'Press <b>Preview</b> to see your changes on the real website.',
+      h3: 'Press <b>Download update</b>. Unzip it into the website folder, replace the files, then upload the folder to your host again.',
+      prev: 'Preview', zip: 'Download update (.zip)', reset: 'Undo all changes',
+      saved: 'Saved in this browser', nosave: 'Could not save here. Download before closing.', noPrev: 'Preview needs browser storage, which is blocked here.',
+      downloaded: 'Downloaded. Unzip it into the website folder.', resetAsk: 'Throw away your changes and go back to what is on the website now?', rm: 'Remove this?',
+      remove: 'Remove', up: 'Move up', down: 'Move down',
+      lockT: 'Winter Cool dashboard', pinL: 'Enter your PIN', open: 'Open', badPin: 'Wrong PIN. Try again.',
+      pricesH: 'Prices',
+      units: 'Units', price: 'Price', addRow: '+ Add a row', andUp: 'And above (the price is for EACH unit)',
+      aH: 'A. Normal servicing (one-time, no contract)', brands: 'Brands this price is for',
+      eH: 'E. Servicing contract (1 year, 4 services)', bN: 'Leave the price empty to show "Ask for a quote".', cPrice: 'Contract price', cNote: 'Note under the price',
+      dH: 'D. Other brands and models (servicing)', note: 'Note',
+      bH: 'B. Chemical wash', time: 'Time per unit',
+      cH: 'C. Gas top-up', gasN: 'Lowest and highest price. Use the same number twice for one price.', gasType: 'Gas type', low: 'Lowest', high: 'Highest', addGas: '+ Add a gas type',
+      fH: 'Repair and installation', fNote: 'These two always show “Contact us for a quote”. Change their names and sentences under “Website words and photos”.',
+      promoH: 'Banner and promotions', bannerOn: 'Show a banner at the top of every page', bannerText: 'Banner text', bannerN: 'A thin strip at the very top, good for a short offer.',
+      promoN: 'Promotion boxes shown under the price list. Leave empty to hide the section.', pTitle: 'Title', pText: 'Details', addPromo: '+ Add a promotion', photo: 'Photo', change: 'Change photo', addPhoto: 'Add photo', noPhoto: 'No photo',
+      contactH: 'Contact details', contactN: 'Used by the Call and WhatsApp buttons on every screen.',
+      phone: 'Call number shown on the page (office)', phoneIntl: 'Number the Call buttons dial (65 then the number, no spaces)',
+      wa: 'WhatsApp number (65 then the number; empty hides WhatsApp buttons)', waLink: 'Your WhatsApp link:', waMsg: 'First WhatsApp message (English)',
+      address: 'Address', map: 'Address used for the Google map', area: 'Areas we serve', hoursOn: 'Show opening hours on the website', hours: 'Opening hours',
+      textH: 'Website words and photos', textN: 'The big headings and sentences on the page.',
+      introOn: 'Show the 5-second wash animation when the page opens (it plays on the first swipe)', priceNote: 'Small line on the price card', heroTitle: 'Top headline', heroSub: 'Sentence under the headline', pricesTitle: 'Services and prices heading', pricesIntro: 'Sentence under that heading', quoteTitle: 'Quote form heading', quoteIntro: 'Quote form sentence',
+      heroImg: 'Top photo', svcH: 'Sentences in the price list', svc0: 'Normal servicing', svc1: 'Chemical wash', svc2: 'Gas top-up', name: 'Name',
+      apartH: '“Taken apart” photo', apartN: 'The photo with four numbered parts. The numbers are placed on this photo, so ask your web person if you want a different one.', apartOn: 'Show this section', apTitle: 'Heading', apText: 'Sentence under the heading', apButton: 'WhatsApp button words', apMsg: 'WhatsApp message the button sends (English)', apPart: 'Part {n} name', apPartText: 'One short sentence', pairH: 'Before and after pair', pairN: 'Two photos of the same job, taken from the same side. Both are needed.', beforeP: 'Before photo', afterP: 'After photo', stepsH: 'Chemical wash step photos', stepsN: 'Three photos, one for each step.',
+      photosH: 'Our work photos', photosN: 'Real job photos. The "Our work" section only shows when it has a photo. Use the arrows to change the order.', caption: 'Caption', addPhotos: '+ Add photos',
+      phBusy: 'Adding photos…', phBad: 'That file is not a photo.',
+      zhH: 'Chinese wording (中文)', zhN: 'The Chinese for the words you typed. Leave empty to show the English.',
+      pinH: 'Change PIN', pinN: 'The PIN that opens this dashboard. It only keeps casual visitors out. It is not real security.', newPin: 'New PIN (4 to 8 numbers)', pinSet: 'PIN will change when you upload the update.',
+      moreP: 'The "from $50" in the Google description (<code>index.html</code>) is typed by hand. If the lowest price changes, ask your web person to update it.',
+      wPrice: 'Add at least one price in A.', wText: 'Nothing was made. Fill in the empty box in “{where}”.', wRow: 'Nothing was made. Fill in row {n} of “{where}” (a price can’t be empty or 0), or remove that row.', wPhone: 'The Call button number is empty.', wPin: 'PIN must be 4 to 8 numbers.'
+    },
+    zh: {
+      title: 'Winter Cool：修改网站', sub: '修改下面的栏目。完成第3步之前，网站不会有变化。',
+      helpH: '如何更新网站',
+      h1: '打开一个栏目，修改需要更改的内容。输入时会自动保存在这个浏览器里。',
+      h2: '按<b>预览</b>，在真实网站上查看修改效果。',
+      h3: '按<b>下载更新包</b>。解压到网站文件夹并替换文件，然后把文件夹重新上传到网站空间。',
+      prev: '预览', zip: '下载更新包（.zip）', reset: '撤销所有修改',
+      saved: '已保存在这个浏览器', nosave: '无法在此保存。关闭前请先下载。', noPrev: '预览需要浏览器存储功能，目前被阻止。',
+      downloaded: '已下载。请解压到网站文件夹。', resetAsk: '放弃所有修改，恢复成网站目前的内容吗？', rm: '确定删除？',
+      remove: '删除', up: '上移', down: '下移',
+      lockT: 'Winter Cool 管理页面', pinL: '请输入密码（PIN）', open: '进入', badPin: '密码不对，请再试。',
+      pricesH: '价格',
+      units: '台数', price: '价格', addRow: '+ 添加一行', andUp: '及以上（价格按每台计算）',
+      aH: 'A. 普通保养（单次，无合约）', brands: '这个价格适用的品牌',
+      eH: 'E. 保养合约（一年，4次）', bN: '价格留空则显示“询问报价”。', cPrice: '合约价格', cNote: '价格下面的说明',
+      dH: 'D. 其他品牌和型号（保养）', note: '说明',
+      bH: 'B. 化学清洗', time: '每台所需时间',
+      cH: 'C. 加气', gasN: '最低和最高价格。固定价格就填两次相同的数字。', gasType: '气体类型', low: '最低', high: '最高', addGas: '+ 添加气体类型',
+      fH: '维修和安装', fNote: '这两项固定显示“联系我们索取报价”。名称和说明请在“网站文字和照片”里修改。',
+      promoH: '横幅和优惠', bannerOn: '在每一页最上方显示横幅', bannerText: '横幅文字', bannerN: '页面最上方的细长条，适合放简短优惠。',
+      promoN: '显示在价格表下面的优惠框。留空则隐藏此部分。', pTitle: '标题', pText: '详情', addPromo: '+ 添加优惠', photo: '照片', change: '更换照片', addPhoto: '添加照片', noPhoto: '没有照片',
+      contactH: '联系资料', contactN: '用于每个页面上的“致电”和 WhatsApp 按钮。',
+      phone: '页面上显示的致电号码（办公室）', phoneIntl: '“致电”按钮的号码（65 加号码，不要空格）',
+      wa: 'WhatsApp 号码（65 加号码；留空则隐藏 WhatsApp 按钮）', waLink: '您的 WhatsApp 链接：', waMsg: 'WhatsApp 第一条信息（英文）',
+      address: '地址', map: '用于谷歌地图的地址', area: '服务地区', hoursOn: '在网站上显示营业时间', hours: '营业时间',
+      textH: '网站文字和照片', textN: '页面上的大标题和句子。',
+      introOn: '打开网页时显示5秒清洗动画（访客第一次滑动时播放）', priceNote: '价格卡上的小字', heroTitle: '最上方大标题', heroSub: '标题下面的句子', pricesTitle: '服务和价格标题', pricesIntro: '标题下面的句子', quoteTitle: '报价表格标题', quoteIntro: '报价表格句子',
+      heroImg: '最上方照片', svcH: '价格表里的说明', svc0: '普通保养', svc1: '化学清洗', svc2: '加气', name: '名称',
+      apartH: '“拆开”照片', apartN: '标有四个编号部件的照片。编号是按这张照片放置的，如需换照片请联系网站负责人。', apartOn: '显示此部分', apTitle: '标题', apText: '标题下面的句子', apButton: 'WhatsApp 按钮文字', apMsg: '按钮发送的 WhatsApp 信息（英文）', apPart: '部件 {n} 名称', apPartText: '一句简短说明', pairH: '清洗前后对比', pairN: '同一工作的两张照片，从同一角度拍摄。两张都需要。', beforeP: '清洗前照片', afterP: '清洗后照片', stepsH: '化学清洗步骤照片', stepsN: '三张照片，每个步骤一张。',
+      photosH: '我们的工作照片', photosN: '真实工作照片。有照片时才会显示“我们的工作”部分。用箭头调整顺序。', caption: '说明文字', addPhotos: '+ 添加照片',
+      phBusy: '正在添加照片…', phBad: '这个文件不是照片。',
+      zhH: '中文文字', zhN: '您输入的文字的中文。留空则显示英文。',
+      pinH: '更改密码（PIN）', pinN: '用来进入这个管理页面的密码。只能挡住一般访客，并不是真正的安全保护。', newPin: '新密码（4至8位数字）', pinSet: '上传更新包后，密码才会更改。',
+      moreP: '谷歌搜索说明里的“$50起”（<code>index.html</code>）是手写的。如果最低价格改变，请请网站负责人更新。',
+      wPrice: '请至少在 A 添加一个价格。', wText: '尚未生成。请填写“{where}”里空着的栏位。', wRow: '尚未生成。请填写“{where}”的第 {n} 行（价格不能留空或为 0），或删除该行。', wPhone: '“致电”按钮的号码是空的。', wPin: '密码必须是4至8位数字。'
+    }
+  };
+  let lang = 'en';
+  try { const q = localStorage.getItem(LKEY); lang = q === 'zh' || q === 'en' ? q : (/^zh/i.test(navigator.language) ? 'zh' : 'en'); } catch (e) { /* ignore */ }
+  const t = k => T[lang][k];
+
+  /* ---------- Data ---------- */
+  const base = JSON.parse(JSON.stringify(window.SITE));
+  let D;
+  try { D = Object.assign(JSON.parse(JSON.stringify(base)), JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { D = JSON.parse(JSON.stringify(base)); }
+  D.uploads = D.uploads || {}; D.zh = D.zh || {}; D.promos = D.promos || []; D.photos = D.photos || []; D.banner = D.banner || { on: false, text: '' }; D.compare = D.compare || { before: '', after: '', caption: '' }; D.intro = D.intro || { on: true }; D.text = Object.assign({}, base.text, D.text); D.apart = Object.assign({}, base.apart, D.apart);
+  const esc = x => String(x == null ? '' : x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const num = v => { const n = parseFloat(v); return isFinite(n) && n >= 0 ? n : 0; };
+  const digits = x => String(x || '').replace(/\D/g, '');
+  let msgT;
+  const say = (x, bad) => { const m = $('#msg'); m.textContent = x; m.className = bad ? 'bad' : ''; clearTimeout(msgT); if (!bad) msgT = setTimeout(() => { m.textContent = ''; }, 3200); };
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); say(t('saved')); } catch (e) { say(t('nosave'), true); } };
+  const get = path => path.split('.').reduce((o, k) => o == null ? o : o[k], D);
+  const set = (path, v) => { const ks = path.split('.'), last = ks.pop(); ks.reduce((o, k) => o[k], D)[last] = v; };
+  const src = p => D.uploads[p] || p;
+
+  const text = (path, label, o = {}) => `<label class="f">${label}<input type="${o.type || 'text'}" data-p="${path}" data-t="${o.t || 's'}" value="${esc(get(path))}"${o.t === 'n' ? ' inputmode="decimal"' : ''}${o.type === 'tel' ? ' inputmode="tel"' : ''}></label>`;
+  const area = (path, label) => `<label class="f">${label}<textarea data-p="${path}" data-t="s">${esc(get(path))}</textarea></label>`;
+  const cash = (path, label) => `<label>${label}<span class="money"><input type="number" min="0" step="any" inputmode="decimal" data-p="${path}" data-t="n" value="${esc(get(path))}"></span></label>`;
+  const count = (path, label) => `<label>${label}<input type="number" min="1" step="1" inputmode="numeric" data-p="${path}" data-t="n" value="${esc(get(path))}"></label>`;
+  const check = (path, label) => `<label class="chk"><input type="checkbox" data-p="${path}" data-t="b"${get(path) ? ' checked' : ''}>${label}</label>`;
+  const delBtn = (list, i) => `<button type="button" class="del small" data-del="${list}" data-i="${i}">${t('remove')}</button>`;
+  const addBtn = (list, label) => `<button type="button" class="small" data-add="${list}">${label}</button>`;
+  const rows = (list, withDel) => (get(list) || []).map((r, i) => `<div class="item"><div class="grid">${count(`${list}.${i}.units`, t('units'))}${cash(`${list}.${i}.price`, t('price'))}</div>${check(`${list}.${i}.andUp`, t('andUp'))}${(get(list).length > 1 || withDel) ? delBtn(list, i) : ''}</div>`).join('') + addBtn(list, t('addRow'));
+  const photoField = (path, label, alt) => !get(path) ? `<p><strong>${label}</strong> (${t('noPhoto')}) <button type="button" class="small" data-pick="${path}">${t('addPhoto')}</button></p>` : `<div class="ph"><img src="${esc(src(get(path)))}" alt="${esc(alt || '')}"><div><strong>${label}</strong><br><button type="button" class="small" data-pick="${path}">${t('change')}</button></div></div>`;
+
+  /* words the owner typed, for the Chinese section */
+  const known = (window.I18N && window.I18N.builtin) || {};
+  const zhLabels = () => [...new Set([
+    ...Object.values(D.text), ...D.services.flatMap(s => [s.name, s.text]),
+    D.prices.oneTime.brands, D.prices.contract.note, D.prices.other.note, D.prices.chem.note, D.prices.chem.time, D.apart.title, D.apart.text, D.apart.button, D.apart.message, ...(D.apart.parts || []).flatMap(x => [x.name, x.text]),
+    D.areaText, D.hoursText, D.banner.text, ...D.promos.flatMap(p => [p.title, p.text]), ...D.photos.map(p => p.caption), D.compare.caption, ...(D.steps || []).flatMap(x => [x.title, x.text])
+  ].map(x => String(x || '').trim()).filter(Boolean))];
+  const zhValue = k => D.zh[k] !== undefined ? D.zh[k] : (known[k] || '');
+
+  const drawLang = () => document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  const draw = () => {
+    const open = new Set([...document.querySelectorAll('details.sec[open]')].map(d => d.id));
+    document.documentElement.lang = lang === 'zh' ? 'zh-SG' : 'en';
+    document.title = t('title');
+    $('#h-title').textContent = t('title'); $('#h-sub').textContent = t('sub'); drawLang();
+    $('#b-prev').textContent = t('prev'); $('#b-zip').textContent = t('zip'); $('#b-reset').textContent = t('reset');
+    $('#help').innerHTML = `<strong>${t('helpH')}</strong><ol><li>${t('h1')}</li><li>${t('h2')}</li><li>${t('h3')}</li></ol>`;
+    $('#more').innerHTML = `<p class="note" style="margin:0">${t('moreP')}</p>`;
+    const sec = (id, title, body) => { $(id).innerHTML = `<summary>${title}</summary><div>${body}</div>`; };
+    const P = D.prices;
+
+    sec('#s-prices', t('pricesH'), `
+      <h2>${t('aH')}</h2>${text('prices.oneTime.brands', t('brands'))}${rows('prices.oneTime.rows')}
+      <h2>${t('bH')}</h2>${text('prices.chem.time', t('time'))}${rows('prices.chem.rows')}${area('prices.chem.note', t('note'))}
+      <h2>${t('cH')}</h2><p class="note">${t('gasN')}</p>
+      ${P.gas.map((g, i) => `<div class="item">${text(`prices.gas.${i}.type`, t('gasType'))}<div class="grid">${cash(`prices.gas.${i}.min`, t('low'))}${cash(`prices.gas.${i}.max`, t('high'))}</div>${delBtn('prices.gas', i)}</div>`).join('')}${addBtn('prices.gas', t('addGas'))}
+      <h2>${t('dH')}</h2>${rows('prices.other.rows')}${area('prices.other.note', t('note'))}
+      <h2>${t('eH')}</h2><p class="note">${t('bN')}</p>${text('prices.contract.price', t('cPrice'))}${area('prices.contract.note', t('cNote'))}
+      <h2>${t('fH')}</h2><p class="note">${t('fNote')}</p>`);
+
+    sec('#s-promo', t('promoH'), `
+      ${check('banner.on', t('bannerOn'))}<p class="note">${t('bannerN')}</p>${area('banner.text', t('bannerText'))}
+      <h2>${t('promoH')}</h2><p class="note">${t('promoN')}</p>
+      ${D.promos.map((p, i) => `<div class="item">${text(`promos.${i}.title`, t('pTitle'))}${area(`promos.${i}.text`, t('pText'))}
+        ${p.img ? photoField(`promos.${i}.img`, t('photo')) : `<button type="button" class="small" data-pick="promos.${i}.img">${t('addPhoto')}</button>`}${delBtn('promos', i)}</div>`).join('')}
+      ${addBtn('promos', t('addPromo'))}`);
+
+    const wa = digits(D.whatsappNumber);
+    sec('#s-contact', t('contactH'), `<p class="note">${t('contactN')}</p>
+      ${text('phoneDisplay', t('phone'))}${text('phoneIntl', t('phoneIntl'), { type: 'tel' })}
+      ${text('whatsappNumber', t('wa'), { type: 'tel' })}<p class="note">${t('waLink')}</p><p class="link" id="wa-link">${wa ? 'https://wa.me/' + wa : '—'}</p>
+      ${area('whatsappMessage', t('waMsg'))}
+      ${area('address', t('address'))}${area('mapQuery', t('map'))}${text('areaText', t('area'))}
+      ${check('hoursOn', t('hoursOn'))}${text('hoursText', t('hours'))}`);
+
+    sec('#s-text', t('textH'), `<p class="note">${t('textN')}</p>
+      ${check('intro.on', t('introOn'))}
+      ${['heroTitle', 'heroSub', 'priceNote', 'pricesTitle', 'pricesIntro', 'quoteTitle', 'quoteIntro'].map(k => area(`text.${k}`, t(k))).join('')}
+      ${photoField('heroImg', t('heroImg'), D.heroAlt)}
+      <h2>${t('svcH')}</h2>
+      ${D.services.map((s, i) => `<div class="item">${i < 3 ? area(`services.${i}.text`, t('svc' + i)) : text(`services.${i}.name`, t('name')) + area(`services.${i}.text`, t('pText'))}</div>`).join('')}
+      <h2>${t('pairH')}</h2><p class="note">${t('pairN')}</p>
+      <div class="item">${photoField('compare.before', t('beforeP'))}${photoField('compare.after', t('afterP'))}${text('compare.caption', t('caption'))}</div>
+      <h2>${t('stepsH')}</h2><p class="note">${t('stepsN')}</p>
+      ${(D.steps || []).map((x, i) => `<div class="item">${text(`steps.${i}.title`, t('pTitle'))}${area(`steps.${i}.text`, t('pText'))}${photoField(`steps.${i}.img`, t('photo'))}</div>`).join('')}`);
+
+    sec('#s-apart', t('apartH'), `<p class="note">${t('apartN')}</p>
+      <div class="ph"><img src="${esc(src(D.apart.img))}" alt=""><div>${check('apart.on', t('apartOn'))}</div></div>
+      ${text('apart.title', t('apTitle'))}${area('apart.text', t('apText'))}
+      ${(D.apart.parts || []).map((x, i) => `<div class="item">${text(`apart.parts.${i}.name`, t('apPart').replace('{n}', i + 1))}${area(`apart.parts.${i}.text`, t('apPartText'))}</div>`).join('')}
+      ${text('apart.button', t('apButton'))}${area('apart.message', t('apMsg'))}`);
+
+    sec('#s-photos', t('photosH'), `<p class="note">${t('photosN')}</p>
+      ${D.photos.map((p, i) => `<div class="item"><div class="ph"><img src="${esc(src(p.src))}" alt=""><div>${area(`photos.${i}.caption`, t('caption'))}</div></div>
+        <div class="row"><button type="button" class="small" data-mv="-1" data-i="${i}" aria-label="${t('up')}"${i === 0 ? ' disabled' : ''}>↑</button><button type="button" class="small" data-mv="1" data-i="${i}" aria-label="${t('down')}"${i === D.photos.length - 1 ? ' disabled' : ''}>↓</button>${delBtn('photos', i).replace('margin-top', 'm')}</div></div>`).join('')}
+      <button type="button" class="small" data-pick="+photos">${t('addPhotos')}</button>`);
+
+    sec('#s-zh', t('zhH'), `<p class="note">${t('zhN')}</p>` +
+      zhLabels().map(k => `<label class="f">${esc(k)}<textarea lang="zh-Hans" data-zh="${esc(k)}">${esc(zhValue(k))}</textarea></label>`).join(''));
+
+    sec('#s-pin', t('pinH'), `<p class="note">${t('pinN')}</p><label class="f">${t('newPin')}<input type="password" id="newpin" inputmode="numeric" autocomplete="new-password"></label>`);
+    open.forEach(id => { const d = $('#' + id); if (d) d.open = true; });
+  };
+
+  /* ---------- Photos: shrink in the browser, keep as a data URL until the zip is made ---------- */
+  const shrink = async file => {
+    if (!/^image\//.test(file.type)) throw new Error('bad');
+    const bmp = await createImageBitmap(file), w = Math.min(900, bmp.width), h = Math.round(bmp.height * w / bmp.width);
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    c.getContext('2d').drawImage(bmp, 0, 0, w, h);
+    let url = c.toDataURL('image/webp', 0.8), ext = 'webp';
+    if (!url.startsWith('data:image/webp')) { url = c.toDataURL('image/jpeg', 0.85); ext = 'jpg'; }
+    return { url, ext };
+  };
+  let uid = 0;
+  const store = async file => { const r = await shrink(file), p = `assets/img/uploads/u${Date.now().toString(36)}${uid++}.${r.ext}`; D.uploads[p] = r.url; return p; };
+  let target = null;
+  const picker = document.createElement('input'); picker.type = 'file'; picker.accept = 'image/*'; picker.hidden = true; document.body.appendChild(picker);
+  picker.addEventListener('change', async () => {
+    const files = [...picker.files]; picker.value = '';
+    if (!files.length || !target) return;
+    say(t('phBusy'));
+    let added = 0, bad = false;
+    for (const f of files) {
+      try {
+        const p = await store(f);
+        if (target === '+photos') D.photos.push({ src: p, caption: '' }); else set(target, p);
+        added++;
+        if (target !== '+photos') break;
+      } catch (e) { bad = true; }
+    }
+    if (added) { save(); draw(); }
+    if (bad) say(t('phBad'), true);
+  });
+
+  /* ---------- Events ---------- */
+  const blank = { 'prices.oneTime.rows': () => ({ units: 1, price: 0 }), 'prices.other.rows': () => ({ units: 1, price: 0 }), 'prices.chem.rows': () => ({ units: 1, price: 0 }), 'prices.gas': () => ({ type: '', min: 0, max: 0 }), promos: () => ({ title: '', text: '', img: '' }) };
+  document.addEventListener('input', e => {
+    const el = e.target;
+    if (el.id === 'newpin') return;
+    if (el.dataset.zh !== undefined) { D.zh[el.dataset.zh] = el.value; return save(); }
+    const p = el.dataset.p; if (!p) return;
+    el.removeAttribute('aria-invalid');
+    set(p, el.dataset.t === 'n' ? num(el.value) : el.dataset.t === 'b' ? el.checked : el.value);
+    if (p === 'whatsappNumber') { const w = digits(el.value); $('#wa-link').textContent = w ? 'https://wa.me/' + w : '—'; }
+    save();
+  });
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.pick) { target = b.dataset.pick; picker.multiple = target === '+photos'; picker.click(); }
+    else if (b.dataset.add) { get(b.dataset.add).push(blank[b.dataset.add]()); save(); draw(); }
+    else if (b.dataset.del) { if (confirm(t('rm'))) { get(b.dataset.del).splice(+b.dataset.i, 1); save(); draw(); } }
+    else if (b.dataset.mv) { const i = +b.dataset.i, j = i + +b.dataset.mv; [D.photos[i], D.photos[j]] = [D.photos[j], D.photos[i]]; save(); draw(); }
+  });
+  document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; try { localStorage.setItem(LKEY, lang); } catch (e) { /* ignore */ } draw(); drawLock(); }));
+
+  /* ---------- Build the files ---------- */
+  const clean = () => {
+    const c = JSON.parse(JSON.stringify(D)), pr = c.prices;
+    /* only a gas row with nothing in it is left out: half-filled rows are stopped by missing() */
+    pr.gas = pr.gas.filter(g => g.type.trim() || g.min || g.max).map(g => ({ type: g.type, min: Math.min(g.min, g.max), max: Math.max(g.min, g.max) }));
+    c.promos = c.promos.filter(p => p.title.trim() || p.text.trim());
+    c.phoneIntl = digits(c.phoneIntl); c.whatsappNumber = digits(c.whatsappNumber);
+    const np = ($('#newpin') || {}).value || '';
+    c.newPin = np;
+    c.zh = {}; zhLabels().forEach(k => { const v = (D.zh[k] !== undefined ? D.zh[k] : known[k] || '').trim(); if (v) c.zh[k] = v; });
+    return c;
+  };
+  /* the first price box that is empty or 0 */
+  const missing = () => {
+    for (const [k, name] of [['oneTime', 'aH'], ['chem', 'bH'], ['other', 'dH']]) {
+      const list = D.prices[k].rows;
+      for (let i = 0; i < list.length; i++) {
+        const f = !(list[i].units > 0) ? 'units' : !(list[i].price > 0) ? 'price' : '';
+        if (f) return { path: `prices.${k}.rows.${i}.${f}`, where: t(name), n: i + 1 };
+      }
+    }
+    for (let i = 0; i < D.prices.gas.length; i++) {
+      const g = D.prices.gas[i];
+      if (!g.type.trim() && !g.min && !g.max) continue;
+      const f = !g.type.trim() ? 'type' : !(g.min > 0) ? 'min' : !(g.max > 0) ? 'max' : '';
+      if (f) return { path: `prices.gas.${i}.${f}`, where: t('cH'), n: i + 1 };
+    }
+    return null;
+  };
+  const warn = c => !c.prices.oneTime.rows.length ? t('wPrice') : !c.phoneIntl ? t('wPhone') : (c.newPin && !/^\d{4,8}$/.test(c.newPin)) ? t('wPin') : '';
+  /* the first empty box that would leave a heading or a button with no words */
+  const noWords = () => {
+    const list = [];
+    if (D.apart.on !== false) list.push(['apart.title', '#s-apart', 'apartH'], ['apart.button', '#s-apart', 'apartH'], ...(D.apart.parts || []).map((x, i) => [`apart.parts.${i}.name`, '#s-apart', 'apartH']));
+    list.push(['services.3.name', '#s-text', 'textH'], ['services.4.name', '#s-text', 'textH']);
+    const m = list.find(([p]) => !String(get(p) || '').trim());
+    return m ? { path: m[0], sec: m[1], where: t(m[2]) } : null;
+  };
+  /* show the section and put the cursor in the box that needs filling */
+  const point = (sec, path) => {
+    $(sec).open = true;
+    const box = document.querySelector(`[data-p="${path}"]`);
+    if (box) { box.setAttribute('aria-invalid', 'true'); box.focus({ preventScroll: true }); box.scrollIntoView({ block: 'center' }); }
+  };
+  /* true when the update may be made; otherwise says why and shows the box */
+  const ready = c => {
+    const m = missing();
+    if (m) {
+      say(t('wRow').replace('{where}', m.where).replace('{n}', m.n), true);
+      point('#s-prices', m.path);
+      return false;
+    }
+    const e = noWords();
+    if (e) { say(t('wText').replace('{where}', e.where), true); point(e.sec, e.path); return false; }
+    const w = warn(c);
+    if (w) say(w, true);
+    return !w;
+  };
+  const used = c => { const s = new Set([c.heroImg, (c.apart || {}).img, ...c.promos.map(x => x.img), ...c.photos.map(x => x.src), ...(c.steps || []).map(x => x.img), (c.compare || {}).before, (c.compare || {}).after]); return Object.keys(c.uploads).filter(p => s.has(p)); };
+  const configText = c => {
+    const out = JSON.parse(JSON.stringify(c));
+    delete out.uploads; delete out.newPin;
+    if (c.newPin) out.adminPin = hash(c.newPin);
+    return `/* =====================================================================
+   Winter Cool Air-Con Service: website settings
+   ---------------------------------------------------------------------
+   Made by admin.html on ${new Date().toISOString().slice(0, 10)}. To change anything, open admin.html
+   in your browser, edit, press "Download update" and replace the files.
+   (Editing this file by hand also works: keep the quotes and commas.)
+   ===================================================================== */
+
+window.SITE = ${JSON.stringify(out, null, 2)};\n`;
+  };
+
+  /* A tiny zip writer (no compression): one file with the config and the new photos */
+  const CRC = (() => { const tb = []; for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; tb[n] = c >>> 0; } return tb; })();
+  const crc32 = u => { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = CRC[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  const zipFiles = files => {
+    const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+    const d = new Date(), time = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1), date = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+    const put = (dv, list) => list.forEach(([o, v, n]) => n === 4 ? dv.setUint32(o, v, true) : dv.setUint16(o, v, true));
+    files.forEach(f => {
+      const name = enc.encode(f.name), crc = crc32(f.data), h = new DataView(new ArrayBuffer(30));
+      put(h, [[0, 0x04034b50, 4], [4, 20, 2], [6, 0x0800, 2], [8, 0, 2], [10, time, 2], [12, date, 2], [14, crc, 4], [18, f.data.length, 4], [22, f.data.length, 4], [26, name.length, 2], [28, 0, 2]]);
+      parts.push(new Uint8Array(h.buffer), name, f.data);
+      const c = new DataView(new ArrayBuffer(46));
+      put(c, [[0, 0x02014b50, 4], [4, 20, 2], [6, 20, 2], [8, 0x0800, 2], [10, 0, 2], [12, time, 2], [14, date, 2], [16, crc, 4], [20, f.data.length, 4], [24, f.data.length, 4], [28, name.length, 2], [30, 0, 2], [32, 0, 2], [34, 0, 2], [36, 0, 2], [38, 0, 4], [42, off, 4]]);
+      central.push(new Uint8Array(c.buffer), name);
+      off += 30 + name.length + f.data.length;
+    });
+    const csize = central.reduce((a, b) => a + b.length, 0), e = new DataView(new ArrayBuffer(22));
+    e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, csize, true); e.setUint32(16, off, true);
+    return new Blob([...parts, ...central, new Uint8Array(e.buffer)], { type: 'application/zip' });
+  };
+  const download = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); };
+
+  $('#b-prev').addEventListener('click', () => {
+    const c = clean();
+    if (!ready(c)) return;
+    const keep = JSON.parse(JSON.stringify(c)); delete keep.newPin;
+    /* the preview has its own copy, so what is typed in the draft is never changed */
+    try { localStorage.setItem(KEY + '-preview', JSON.stringify(keep)); } catch (e) { return say(t('noPrev'), true); }
+    window.open('index.html?draft#prices', '_blank');
+  });
+  $('#b-zip').addEventListener('click', async () => {
+    const c = clean();
+    if (!ready(c)) return;
+    const enc = new TextEncoder(), files = [{ name: 'js/config.js', data: enc.encode(configText(c)) }];
+    for (const p of used(c)) files.push({ name: p, data: new Uint8Array(await (await fetch(c.uploads[p])).arrayBuffer()) });
+    download(zipFiles(files), 'winter-cool-update.zip');
+    say(t('downloaded'));
+  });
+  $('#b-reset').addEventListener('click', () => {
+    if (!confirm(t('resetAsk'))) return;
+    try { localStorage.removeItem(KEY); localStorage.removeItem(KEY + '-preview'); } catch (e) { /* ignore */ }
+    location.reload();
+  });
+
+  /* ---------- PIN screen ---------- */
+  const unlocked = () => { try { return sessionStorage.getItem(UKEY) === '1'; } catch (e) { return false; } };
+  const drawLock = () => { $('#l-title').textContent = t('lockT'); $('#l-label').textContent = t('pinL'); $('#l-btn').textContent = t('open'); drawLang(); };
+  const behind = on => document.querySelectorAll('header, main, .bar').forEach(el => { el.inert = on; });
+  if (base.adminPin && !unlocked()) { behind(true); $('#lock').hidden = false; drawLock(); setTimeout(() => $('#pin').focus(), 50); }
+  $('#lockf').addEventListener('submit', e => {
+    e.preventDefault();
+    if (hash($('#pin').value.trim()) === base.adminPin) { try { sessionStorage.setItem(UKEY, '1'); } catch (x) { /* ignore */ } $('#lock').hidden = true; behind(false); $('#s-prices summary').focus(); }
+    else { $('#l-err').textContent = t('badPin'); $('#pin').value = ''; $('#pin').focus(); }
+  });
+
+  draw();
+  document.body.classList.remove('loading');
+})();
+</script>
+</body>
+</html>
