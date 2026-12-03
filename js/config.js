@@ -159,7 +159,7 @@ window.SITE = {
           "price": 50
         },
         {
-          "units": 3,
+          "units": 2,
           "price": 30,
           "andUp": true
         }
