@@ -271,7 +271,7 @@
     [['#p-onetime', O.rows], ['#p-chem', (p.chem || {}).rows], ['#p-gas', p.gas], ['#p-other', (p.other || {}).rows]].forEach(function (x) {
       $(x[0]).closest('.srow').hidden = !(x[1] && x[1].length);
     });
-    $('#p-chem').innerHTML = tiles(p.chem && p.chem.rows); $('#p-chem-note').textContent = T(p.chem && p.chem.note);
+    $('#p-chem').innerHTML = tiles(p.chem && p.chem.rows); $('#p-chem-note').textContent = T(p.chem && p.chem.note); $('#p-chem-sep').hidden = !(p.chem && p.chem.note);
     $('#p-chem-time').textContent = T(p.chem && p.chem.time);
     $('#p-gas').innerHTML = (p.gas || []).map(function (g) { return '<li><span class="u">' + esc(g.type) + '</span><span class="p">' + range(g.min, g.max) + '</span></li>'; }).join('');
 

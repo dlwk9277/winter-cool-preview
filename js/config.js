@@ -7,7 +7,7 @@ window.SITE = {
   "whatsappMessage": "Hi, I'd like to book an aircon service.",
   "address": "120 Hillview Avenue, #07-01 Kewalram Hillview, Singapore 669594",
   "mapQuery": "120 Hillview Avenue, Singapore 669594",
-  "areaText": "We serve all of Singapore.",
+  "areaText": "",
   "hoursOn": false,
   "hoursText": "",
   "banner": {
@@ -18,7 +18,7 @@ window.SITE = {
   "text": {
     "heroTitle": "Walk in. Feel the chill.",
     "priceNote": "Price first. See it before you book.",
-    "heroSub": "Aircon servicing, chemical wash, gas top-up, repair and new installation across Singapore.",
+    "heroSub": "Aircon servicing, chemical wash, gas top-up, repair and new installation in Singapore.",
     "pricesTitle": "Services and prices",
     "pricesIntro": "Prices are per visit. No contract needed.",
     "quoteTitle": "Work out your price, then book",
@@ -33,7 +33,7 @@ window.SITE = {
     },
     {
       "name": "Chemical wash",
-      "text": "We take the unit apart and wash the coil with chemical."
+      "text": "We wash the cooling coil with chemical."
     },
     {
       "name": "Gas top-up",
@@ -41,7 +41,7 @@ window.SITE = {
     },
     {
       "name": "Repair and checking",
-      "text": "We find the fault and tell you the price before we fix it."
+      "text": "Tell us what is wrong. Ask us for a quote."
     },
     {
       "name": "New aircon installation",
@@ -167,7 +167,7 @@ window.SITE = {
     },
     "contract": {
       "price": "",
-      "note": "1 year, 4 services. Costs less than 4 one-time services."
+      "note": "1 year, 4 services."
     },
     "other": {
       "rows": [
@@ -192,7 +192,7 @@ window.SITE = {
           "andUp": true
         }
       ],
-      "note": "Contract customers get a discount."
+      "note": ""
     },
     "gas": [
       {
