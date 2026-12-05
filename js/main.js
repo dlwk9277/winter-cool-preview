@@ -118,6 +118,7 @@
       el.textContent = T(el.dataset.en);
     });
     $$('[data-i-aria]').forEach(function (el) { el.setAttribute('aria-label', T(el.dataset.iAria)); });
+    $$('[data-i-alt]').forEach(function (el) { el.setAttribute('alt', T(el.dataset.iAlt)); });
     Object.keys(S.text || {}).forEach(function (k) { var el = document.getElementById('t-' + k); if (el) el.textContent = T(S.text[k]); });
     /* a two-part headline ("Walk in. Feel the chill.") gets its second part on a red block */
     var h1 = $('#t-heroTitle'); if (!h1) return;
@@ -208,6 +209,20 @@
     if (map.getAttribute('src') !== src) map.src = src;
     map.title = lang === 'zh' ? '地图：' + S.address : 'Map: ' + S.address;
     $('#year').textContent = new Date().getFullYear();
+
+    /* how to pay: shown on contact.html, a footer link on both pages */
+    var pay = S.pay || {};
+    var payOn = !!(pay.on && (pay.uen || pay.paynowNumber || pay.qr));
+    $$('[data-pay-link]').forEach(function (a) { a.hidden = !payOn; });
+    if ($('#pay')) {
+      $('#pay').hidden = !payOn;
+      $('#pay-uen').textContent = pay.uen || ''; $('#pay-uen-li').hidden = !pay.uen;
+      var pn = digits(pay.paynowNumber).replace(/^(\d{4})(\d{4})$/, '$1 $2');
+      $('#pay-num').textContent = pn; $('#pay-num-li').hidden = !pn;
+      $('#pay-qr-box').hidden = !pay.qr; if (pay.qr) $('#pay-qr').src = img(pay.qr);
+      /* the ways are numbered 1, 2, 3 in the order they are shown */
+      $$('.pay-n', $('#pay')).filter(function (n) { return !n.closest('[hidden]'); }).forEach(function (n, i) { n.textContent = i + 1; });
+    }
 
     /* banner */
     var bt = S.banner && S.banner.on && S.banner.text && sget('wc-banner') !== S.banner.text;
@@ -398,4 +413,20 @@
   });
 
   }
+
+  /* "Copy" buttons next to the UEN and the mobile number */
+  $$('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var from = $(b.dataset.copy), v = from ? from.textContent.replace(/ /g, '') : '';
+      var done = function () { var l = $('span', b); l.textContent = T('Copied'); setTimeout(function () { l.textContent = T('Copy'); }, 1600); };
+      var old = function () {
+        var t = document.createElement('textarea');
+        t.value = v; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+        document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); done(); } catch (e) { /* ignore */ }
+        document.body.removeChild(t);
+      };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(v).then(done, old); else old();
+    });
+  });
 })();

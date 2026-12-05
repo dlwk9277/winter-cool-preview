@@ -522,3 +522,26 @@ body:has(.fld :focus) .dock { display: none; }
   .apart-photo { width: calc(100svh - 96px); max-width: 48vw; align-self: start; }
   .apart-side { margin-top: 0; max-width: none; align-self: start; }
 }
+
+/* how to pay (contact page) */
+.pay { background: var(--ice); padding: 36px 0 40px; scroll-margin-top: 90px; }
+.pay h2 { font-size: clamp(1.8rem, 7vw, 2.4rem); margin: 0 0 6px; }
+.pay-intro { margin: 0 0 20px; color: var(--muted); font-size: 1.05rem; }
+.pay-grid { display: grid; gap: 14px; }
+.pay-qr { margin: 0; background: #fff; border-radius: var(--r-l); box-shadow: var(--lift); padding: 14px 14px 16px; display: grid; gap: 12px; justify-items: center; }
+.pay-qr img { width: min(100%, 300px); height: auto; aspect-ratio: 720 / 715; }
+.pay-qr figcaption { display: flex; gap: 12px; align-items: flex-start; color: var(--text); align-self: stretch; }
+.pay-n { flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--red); color: #fff; font-weight: 900; font-size: .95rem; line-height: 1; }
+.pay-ways { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.pay-ways li { display: grid; grid-template-columns: 30px 1fr; gap: 6px 12px; align-items: center; background: #fff; border-radius: var(--r-l); box-shadow: var(--lift); padding: 16px 14px; }
+.pay-ways .lbl { color: var(--blue); font-size: .95rem; }
+.pay-v { display: block; font-size: clamp(1.6rem, 7.4vw, 2rem); line-height: 1.2; font-weight: 900; color: var(--ink); letter-spacing: .01em; font-variant-numeric: tabular-nums; }
+.pay-copy { grid-column: 2; justify-self: start; }
+.pay-ref { margin-top: 18px; padding: 16px 16px 14px; border-radius: var(--r-l); background: var(--cobalt); color: #fff; }
+.pay-ref strong { display: block; font-size: 1.1rem; margin-bottom: 4px; }
+.pay-ref p { margin: 0; color: #e6f0ff; }
+
+@media (min-width: 720px) {
+  .pay-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: stretch; }
+  .pay-ways { align-content: start; }
+}

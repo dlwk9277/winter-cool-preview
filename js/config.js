@@ -10,6 +10,12 @@ window.SITE = {
   "areaText": "",
   "hoursOn": false,
   "hoursText": "",
+  "pay": {
+    "on": true,
+    "uen": "201604841H",
+    "paynowNumber": "90259840",
+    "qr": "assets/img/paynow-qr.webp"
+  },
   "banner": {
     "on": false,
     "text": ""

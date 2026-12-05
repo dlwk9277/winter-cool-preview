@@ -105,6 +105,13 @@
     "Skip to the photos": "跳到照片",
     "Skip to prices": "跳到价格",
     "Illustration of a wall aircon being taken apart, washed, dried and put back together": "壁挂冷气拆开、清洗、吹干、装回的示意动画",
+    /* how to pay */
+    "How to pay": "如何付款", "Pay by PayNow or your banking app. Choose any one way.": "可用 PayNow 或银行应用付款，任选一种方式。",
+    "Scan to pay": "扫码付款", "Open your banking app and scan this SGQR code.": "打开银行应用，扫描此 SGQR 二维码。",
+    "SGQR code for Winter Cool Air-Con Service": "Winter Cool Air-Con Service 的 SGQR 二维码",
+    "PayNow to company UEN": "PayNow 公司 UEN 付款", "PayNow to mobile number": "PayNow 手机号码付款", "Copy": "复制", "Copied": "已复制",
+    "Please add a payment reference": "付款时请填写参考编号",
+    "Type your invoice number. No invoice number? Use your mobile number or your home unit number. It helps us match your payment quickly.": "请填写发票号码。没有发票号码？请填写您的手机号码或住家单位号码。这样我们能很快对上您的付款。",
     /* WhatsApp messages */
     "Hi, I'd like to book an aircon service.": "你好，我想预约冷气服务。",
     "Hi, I would like a quote for a 1-year servicing contract.": "你好，我想询问一年保养合约的报价。",

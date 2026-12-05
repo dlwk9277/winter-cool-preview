@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/anybody-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=15">
+<link rel="stylesheet" href="css/style.css?v=16">
 <noscript><link rel="stylesheet" href="css/nojs.css"></noscript>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"HVACBusiness","name":"Winter Cool Air-Con Service Pte Ltd","telephone":"+6591299287","address":{"@type":"PostalAddress","streetAddress":"120 Hillview Avenue, #07-01 Kewalram Hillview","postalCode":"669594","addressCountry":"SG"},"areaServed":"Singapore"}
@@ -30,8 +30,8 @@
 </head>
 <body>
 
-<script src="js/config.js?v=17"></script>
-<script src="js/i18n.js?v=17"></script>
+<script src="js/config.js?v=18"></script>
+<script src="js/i18n.js?v=18"></script>
 
 <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
   <defs>
@@ -124,6 +124,34 @@
     <div class="map map-page"><iframe id="map" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="about:blank"></iframe></div>
   </div>
 </section>
+<section class="sec pay" id="pay" aria-labelledby="pay-h" hidden>
+  <div class="wrap wrap-narrow">
+    <h2 id="pay-h" data-i="How to pay">How to pay</h2>
+    <p class="pay-intro" data-i="Pay by PayNow or your banking app. Choose any one way.">Pay by PayNow or your banking app. Choose any one way.</p>
+    <div class="pay-grid">
+      <figure class="pay-qr" id="pay-qr-box">
+        <img id="pay-qr" src="assets/img/paynow-qr.webp" width="720" height="715" alt="SGQR code for Winter Cool Air-Con Service" data-i-alt="SGQR code for Winter Cool Air-Con Service" loading="lazy">
+        <figcaption><span class="pay-n">1</span><span><strong data-i="Scan to pay">Scan to pay</strong> <span data-i="Open your banking app and scan this SGQR code.">Open your banking app and scan this SGQR code.</span></span></figcaption>
+      </figure>
+      <ul class="pay-ways">
+        <li id="pay-uen-li">
+          <span class="pay-n">2</span>
+          <div><span class="lbl" data-i="PayNow to company UEN">PayNow to company UEN</span><strong class="pay-v" id="pay-uen"></strong></div>
+          <button type="button" class="btn btn-line btn-s pay-copy" data-copy="#pay-uen"><span data-i="Copy">Copy</span></button>
+        </li>
+        <li id="pay-num-li">
+          <span class="pay-n">3</span>
+          <div><span class="lbl" data-i="PayNow to mobile number">PayNow to mobile number</span><strong class="pay-v" id="pay-num"></strong></div>
+          <button type="button" class="btn btn-line btn-s pay-copy" data-copy="#pay-num"><span data-i="Copy">Copy</span></button>
+        </li>
+      </ul>
+    </div>
+    <div class="pay-ref">
+      <strong data-i="Please add a payment reference">Please add a payment reference</strong>
+      <p data-i="Type your invoice number. No invoice number? Use your mobile number or your home unit number. It helps us match your payment quickly.">Type your invoice number. No invoice number? Use your mobile number or your home unit number. It helps us match your payment quickly.</p>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer class="foot">
@@ -143,6 +171,7 @@
       <a href="./?back#book" data-i="Price calculator">Price calculator</a>
       <a href="./?back#work" data-i="Our work">Our work</a>
       <a href="contact.html" aria-current="page" data-i="Contact">Contact</a>
+      <a href="contact.html#pay" data-i="How to pay" data-pay-link hidden>How to pay</a>
       <div class="lang lang-foot" role="group" aria-label="Language / 语言">
         <button type="button" data-lang="en" aria-pressed="true">EN</button>
         <button type="button" data-lang="zh" aria-pressed="false" lang="zh-Hans">中文</button>
@@ -159,6 +188,6 @@
   <a class="btn btn-line" data-call href="tel:+6591299287"><svg width="20" height="20" aria-hidden="true"><use href="#i-phone"/></svg><span data-i="Call">Call</span></a>
 </div>
 
-<script src="js/main.js?v=15"></script>
+<script src="js/main.js?v=16"></script>
 </body>
 </html>
