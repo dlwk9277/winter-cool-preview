@@ -12,6 +12,7 @@ window.SITE = {
   "hoursText": "",
   "pay": {
     "on": true,
+    "style": "cards",
     "uen": "201604841H",
     "paynowNumber": "90259840",
     "qr": "assets/img/paynow-qr.webp"

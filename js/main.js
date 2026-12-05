@@ -222,6 +222,16 @@
       $('#pay-qr-box').hidden = !pay.qr; if (pay.qr) $('#pay-qr').src = img(pay.qr);
       /* the ways are numbered 1, 2, 3 in the order they are shown */
       $$('.pay-n', $('#pay')).filter(function (n) { return !n.closest('[hidden]'); }).forEach(function (n, i) { n.textContent = i + 1; });
+      /* two layouts: "cards" (default) or "compact" (QR beside the numbers, reference chips, tick box). Try one with ?pay=compact or ?pay=cards */
+      var asked = (/[?&]pay=(compact|cards)\b/.exec(location.search) || [])[1], kept = '';
+      try { if (asked) sessionStorage.setItem('wc-pay', asked); else kept = sessionStorage.getItem('wc-pay') || ''; } catch (e) { /* ignore */ }
+      var style = asked || kept || pay.style || 'cards';   /* a ?pay= link keeps its layout while the visitor moves between the two pages */
+      $('.pay-a').hidden = style === 'compact'; $('.pay-b').hidden = style !== 'compact';
+      $('#pb-uen').textContent = pay.uen || ''; $('#pb-uen-li').hidden = !pay.uen;
+      $('#pb-num').textContent = pn; $('#pb-num-li').hidden = !pn;
+      $('#pb-qr-box').hidden = !pay.qr;
+      if (pay.qr) { $('#pb-qr').src = img(pay.qr); $('#pb-save').href = img(pay.qr); }
+      payB();
     }
 
     /* banner */
@@ -412,6 +422,38 @@
     window.open(waLink(lines.join('\n')), '_blank', 'noopener');
   });
 
+  }
+
+  /* compact "How to pay": the reference the customer picks, and the WhatsApp message that carries it */
+  function payB() {
+    var wa = $('#pb-wa'); if (!wa) return;
+    var pick = $('input[name="pb-ref"]:checked'), kind = pick ? pick.value : 'Invoice number', val = $('#pb-refval').value.trim();
+    $('#pb-ref-l').textContent = T(kind);
+    var lines = [T('Hi, I have paid by PayNow.')];
+    if (val) lines.push(T('Reference') + ' (' + T(kind) + '): ' + val);
+    lines.push(T('My payment screenshot is below.'));
+    wa.href = waLink(lines.join('\n'));
+    wa.hidden = !digits(S.whatsappNumber);
+    if ($('#pb-err').textContent) $('#pb-err').textContent = T('Please tick both boxes first, then send.');
+  }
+  if ($('#pb-wa')) {
+    $$('input[name="pb-ref"]').forEach(function (r) { r.addEventListener('change', payB); });
+    $('#pb-refval').addEventListener('input', payB);
+    var ticks = [$('#pb-refok'), $('#pb-proof')];
+    ticks.forEach(function (c) {
+      c.addEventListener('change', function () {
+        this.setAttribute('aria-invalid', 'false');
+        if (ticks.every(function (x) { return x.checked; })) $('#pb-err').textContent = '';
+      });
+    });
+    /* like the City AC booking: WhatsApp opens only after both ticks */
+    $('#pb-wa').addEventListener('click', function (e) {
+      var open = ticks.filter(function (x) { return !x.checked; });
+      if (!open.length) return;
+      e.preventDefault();
+      open.forEach(function (x) { x.setAttribute('aria-invalid', 'true'); });
+      $('#pb-err').textContent = T('Please tick both boxes first, then send.'); open[0].focus();
+    });
   }
 
   /* "Copy" buttons next to the UEN and the mobile number */

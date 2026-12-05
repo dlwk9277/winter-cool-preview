@@ -112,6 +112,13 @@
     "PayNow to company UEN": "PayNow 公司 UEN 付款", "PayNow to mobile number": "PayNow 手机号码付款", "Copy": "复制", "Copied": "已复制",
     "Please add a payment reference": "付款时请填写参考编号",
     "Type your invoice number. No invoice number? Use your mobile number or your home unit number. It helps us match your payment quickly.": "请填写发票号码。没有发票号码？请填写您的手机号码或住家单位号码。这样我们能很快对上您的付款。",
+    "Save QR": "保存二维码", "Your payment reference": "您的付款参考编号",
+    "Pick what you will type as the reference. It helps us match your payment.": "请选择您将填写的参考编号，方便我们对上您的付款。",
+    "Invoice number": "发票号码", "Home unit number": "住家单位号码",
+    "(optional, goes into your WhatsApp message)": "（选填，会写进您的 WhatsApp 信息）",
+    "I will send my payment screenshot in the WhatsApp chat": "我会在 WhatsApp 聊天中发送付款截图",
+    "I will add a payment reference": "我会填写付款参考编号", "Please tick both boxes first, then send.": "请先勾选两个方框，再发送。", "Send payment proof on WhatsApp": "用 WhatsApp 发送付款证明",
+    "Hi, I have paid by PayNow.": "你好，我已用 PayNow 付款。", "Reference": "参考编号", "My payment screenshot is below.": "我的付款截图在下面。",
     /* WhatsApp messages */
     "Hi, I'd like to book an aircon service.": "你好，我想预约冷气服务。",
     "Hi, I would like a quote for a 1-year servicing contract.": "你好，我想询问一年保养合约的报价。",
