@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/anybody-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=18">
+<link rel="stylesheet" href="css/style.css?v=19">
 <noscript><link rel="stylesheet" href="css/nojs.css"></noscript>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"HVACBusiness","name":"Winter Cool Air-Con Service Pte Ltd","alternateName":"Winter Cool Air-Con","description":"Aircon servicing, chemical wash, gas top-up, repair and new installation in Singapore.","telephone":"+6591299287","contactPoint":{"@type":"ContactPoint","contactType":"WhatsApp bookings","telephone":"+6590259840"},"address":{"@type":"PostalAddress","streetAddress":"120 Hillview Avenue, #07-01 Kewalram Hillview","addressLocality":"Singapore","postalCode":"669594","addressCountry":"SG"},"areaServed":{"@type":"Country","name":"Singapore"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"Aircon services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Aircon servicing"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Aircon chemical wash"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Aircon gas top-up"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Aircon repair and checking"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"New aircon installation"}}]}}
@@ -31,7 +31,7 @@
 <body>
 
 <script src="js/config.js?v=19"></script>
-<script src="js/i18n.js?v=21"></script>
+<script src="js/i18n.js?v=22"></script>
 
 <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
   <defs>
@@ -172,8 +172,9 @@
             <label class="pb-chip"><input type="radio" name="pb-ref" value="Mobile number"><span data-i="Mobile number">Mobile number</span></label>
             <label class="pb-chip"><input type="radio" name="pb-ref" value="Home unit number"><span data-i="Home unit number">Home unit number</span></label>
           </div>
-          <label class="pb-fld"><span id="pb-ref-l">Invoice number</span> <small data-i="(optional, goes into your WhatsApp message)">(optional, goes into your WhatsApp message)</small>
-            <input type="text" id="pb-refval" maxlength="40" autocomplete="off" aria-describedby="pb-ref-l"></label>
+          <label class="pb-fld"><span id="pb-ref-l">Invoice number</span> <small data-i="(required, goes into your WhatsApp message)">(required, goes into your WhatsApp message)</small>
+            <input type="text" id="pb-refval" maxlength="40" autocomplete="off" required aria-describedby="pb-ref-l pb-ref-err"></label>
+          <p class="pb-err" id="pb-ref-err" role="alert"></p>
         </fieldset>
         <label class="pb-ok"><input type="checkbox" id="pb-refok" aria-describedby="pb-err"><span data-i="I will add a payment reference">I will add a payment reference</span></label>
         <label class="pb-ok"><input type="checkbox" id="pb-proof" aria-describedby="pb-err"><span data-i="I will send my payment screenshot in the WhatsApp chat">I will send my payment screenshot in the WhatsApp chat</span></label>
@@ -219,6 +220,6 @@
   <a class="btn btn-line" data-call href="tel:+6591299287"><svg width="20" height="20" aria-hidden="true"><use href="#i-phone"/></svg><span data-i="Call">Call</span></a>
 </div>
 
-<script src="js/main.js?v=19"></script>
+<script src="js/main.js?v=20"></script>
 </body>
 </html>

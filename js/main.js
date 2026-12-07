@@ -435,6 +435,8 @@
     wa.href = waLink(lines.join('\n'));
     wa.hidden = !digits(S.whatsappNumber);
     if ($('#pb-err').textContent) $('#pb-err').textContent = T('Please tick both boxes first, then send.');
+    if (val) { $('#pb-ref-err').textContent = ''; $('#pb-refval').setAttribute('aria-invalid', 'false'); }
+    else if ($('#pb-ref-err').textContent) $('#pb-ref-err').textContent = T('Please type your payment reference first.');
   }
   if ($('#pb-wa')) {
     $$('input[name="pb-ref"]').forEach(function (r) { r.addEventListener('change', payB); });
@@ -446,13 +448,18 @@
         if (ticks.every(function (x) { return x.checked; })) $('#pb-err').textContent = '';
       });
     });
-    /* like the City AC booking: WhatsApp opens only after both ticks */
+    /* like the City AC booking: WhatsApp opens only with a reference typed in and both ticks */
     $('#pb-wa').addEventListener('click', function (e) {
+      var ref = $('#pb-refval'), noRef = !ref.value.trim();
       var open = ticks.filter(function (x) { return !x.checked; });
-      if (!open.length) return;
+      if (!noRef && !open.length) return;
       e.preventDefault();
-      open.forEach(function (x) { x.setAttribute('aria-invalid', 'true'); });
-      $('#pb-err').textContent = T('Please tick both boxes first, then send.'); open[0].focus();
+      if (noRef) { ref.setAttribute('aria-invalid', 'true'); $('#pb-ref-err').textContent = T('Please type your payment reference first.'); }
+      if (open.length) {
+        open.forEach(function (x) { x.setAttribute('aria-invalid', 'true'); });
+        $('#pb-err').textContent = T('Please tick both boxes first, then send.');
+      }
+      (noRef ? ref : open[0]).focus();
     });
   }
 
