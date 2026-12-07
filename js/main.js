@@ -4,7 +4,6 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   document.documentElement.classList.add('js');
-  var home = !!$('#hero-img');   /* this script also runs on contact.html, which has no prices or photos */
 
   /* Preview from admin.html: ?draft uses the owner's saved, unpublished edits */
   if (/[?&]draft\b/.test(location.search)) {
@@ -14,10 +13,6 @@
   var img = function (src) { return UP[src] || src; };
   var T = function (s) { return I.t(s); };
   I.setZh(S.zh);
-  /* while previewing a draft, stay in the draft when moving between the two pages */
-  if (/[?&]draft\b/.test(location.search)) $$('a[href^="contact.html"], a[href^="./?back"]').forEach(function (a) {
-    a.setAttribute('href', a.getAttribute('href').replace('contact.html', 'contact.html?draft').replace('./?back', './?draft&back'));
-  });
 
   var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var digits = function (x) { return String(x || '').replace(/\D/g, ''); };
@@ -210,7 +205,7 @@
     map.title = lang === 'zh' ? '地图：' + S.address : 'Map: ' + S.address;
     $('#year').textContent = new Date().getFullYear();
 
-    /* how to pay: shown on contact.html, a footer link on both pages */
+    /* how to pay: the last section, with menu and footer links */
     var pay = S.pay || {};
     var payOn = !!(pay.on && (pay.uen || pay.paynowNumber || pay.qr));
     $$('[data-pay-link]').forEach(function (a) { a.hidden = !payOn; });
@@ -239,10 +234,8 @@
     $('#banner').hidden = !bt; $('#banner-text').textContent = T(S.banner && S.banner.text);
     $('#banner-x').setAttribute('aria-label', T('Close'));
 
-    if (home) renderHome();
-    document.title = home
-      ? (lang === 'zh' ? 'Winter Cool 冷气服务 | 新加坡冷气保养、化学清洗和维修' : 'Aircon Servicing & Chemical Wash Singapore | Winter Cool')
-      : (lang === 'zh' ? '联系 Winter Cool 冷气 | 电话和 WhatsApp' : 'Contact Winter Cool Air-Con, Hillview | Phone and WhatsApp');
+    renderHome();
+    document.title = (lang === 'zh' ? 'Winter Cool 冷气服务 | 新加坡冷气保养、化学清洗和维修' : 'Aircon Servicing & Chemical Wash Singapore | Winter Cool');
   }
 
   function renderHome() {
@@ -331,7 +324,7 @@
   function sget(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
 
   /* Highlight the section you are in (menu and desktop nav) */
-  if (home && 'IntersectionObserver' in window) {
+  if ('IntersectionObserver' in window) {
     var links = $$('.menu-nav a, .nav a');
     var spy = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
@@ -343,11 +336,11 @@
         });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['top-stage', 'apart', 'wash', 'prices', 'book', 'work', 'contact'].forEach(function (id) { var s = document.getElementById(id); if (s) spy.observe(s); });
+    ['top-stage', 'apart', 'wash', 'prices', 'book', 'work', 'contact', 'pay'].forEach(function (id) { var s = document.getElementById(id); if (s) spy.observe(s); });
   }
 
   /* the cold air only moves while the top of the page is on screen */
-  if (home && 'IntersectionObserver' in window) new IntersectionObserver(function (es) {
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
     $('#top-stage').classList.toggle('away', !es[es.length - 1].isIntersecting);
   }).observe($('.cool'));
 
@@ -363,7 +356,7 @@
   /* ---------- Events ---------- */
   $$('[data-lang]').forEach(function (b) { b.addEventListener('click', function () { if (b.dataset.lang === I.lang) return; I.set(b.dataset.lang); render(); }); });
   $('#banner-x').addEventListener('click', function () { try { sessionStorage.setItem('wc-banner', S.banner.text); } catch (e) { /* ignore */ } $('#banner').hidden = true; });
-  if (home) homeEvents();
+  homeEvents();
   render();
 
   function homeEvents() {

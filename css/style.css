@@ -331,14 +331,6 @@ h1 .pop { width: fit-content; max-width: 100%; margin-top: .12em; padding: .04em
 .numcard-go { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; margin-top: 8px; border-radius: var(--r); background: #fff; color: var(--blue); font-weight: 800; }
 .numcard-wa .numcard-go { color: var(--red); }
 
-/* contact page */
-.page-head { background: linear-gradient(180deg, var(--ice-3), var(--ice-2)); padding: 36px 0 32px; }
-.page-head h1 { font-size: clamp(2.2rem, 9vw, 3.2rem); }
-.page-head p { margin: 10px 0 0; color: var(--text); font-size: 1.08rem; }
-.reach { padding-top: 24px; }
-.reach .wrap { display: grid; gap: 20px; }
-.reach .maplink { justify-self: start; }
-.map-page { height: 340px; border-radius: var(--r-l); overflow: hidden; }
 .nav a[aria-current="page"]::after { transform: scaleX(1); }
 .menu-nav a[aria-current="page"] { color: var(--ice-3); }
 .lbl { display: block; font-size: .875rem; font-weight: 700; color: var(--muted); }
@@ -411,8 +403,6 @@ body:has(.fld :focus) .dock { display: none; }
   .srow-hot + .srow + .srow { border-top: 0; }
   .srow-p, .srow-q { align-self: end; }
   .promo { grid-template-columns: repeat(2, 1fr); }
-  .reach .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-  .map-page { height: 420px; }
   .foot-in { grid-template-columns: auto 1fr auto; gap: 48px; align-items: start; }
 }
 
@@ -523,8 +513,8 @@ body:has(.fld :focus) .dock { display: none; }
   .apart-side { margin-top: 0; max-width: none; align-self: start; }
 }
 
-/* how to pay (contact page) */
-.pay { background: var(--ice); padding: 36px 0 40px; scroll-margin-top: 90px; }
+/* how to pay */
+.pay { background: var(--ice-2); padding: 36px 0 40px; }
 .pay h2 { font-size: clamp(1.8rem, 7vw, 2.4rem); margin: 0 0 6px; }
 .pay-intro { margin: 0 0 20px; color: var(--muted); font-size: 1.05rem; }
 .pay-grid { display: grid; gap: 14px; }

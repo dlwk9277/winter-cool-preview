@@ -11,8 +11,9 @@
   var S = window.SITE || {}, I = window.I18N, cfg = S.intro || {}, root = document.documentElement;
   /* coming back from the contact page (?back) goes straight to the page; opening or reloading it shows the intro */
   var back = /[?&]back\b/.test(location.search);
+  var direct = /^#(contact|pay)$/.test(location.hash);   /* a link to the contact or payment part goes straight there */
   if (back) { try { history.replaceState(null, '', location.href.replace(/([?&])back\b&?/, '$1').replace(/[?&](?=#|$)/, '')); } catch (e) { /* ignore */ } }
-  if (cfg.on === false || !I || back) { el.parentNode.removeChild(el); return; }
+  if (cfg.on === false || !I || back || direct) { el.parentNode.removeChild(el); return; }
 
   var video = document.getElementById('intro-video'), cap = document.getElementById('intro-cap'), bar = document.getElementById('intro-bar');
   var go = document.getElementById('intro-go'), skip = document.getElementById('intro-skip'), chat = el.querySelector('.intro-wa');
