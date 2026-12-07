@@ -241,8 +241,8 @@
 
     if (home) renderHome();
     document.title = home
-      ? (lang === 'zh' ? 'Winter Cool 冷气服务 | 新加坡冷气保养、化学清洗和维修' : 'Winter Cool Air-Con Service | Aircon servicing in Singapore')
-      : (lang === 'zh' ? '联系 Winter Cool 冷气 | 电话和 WhatsApp' : 'Contact Winter Cool Air-Con | Phone and WhatsApp');
+      ? (lang === 'zh' ? 'Winter Cool 冷气服务 | 新加坡冷气保养、化学清洗和维修' : 'Aircon Servicing & Chemical Wash Singapore | Winter Cool')
+      : (lang === 'zh' ? '联系 Winter Cool 冷气 | 电话和 WhatsApp' : 'Contact Winter Cool Air-Con, Hillview | Phone and WhatsApp');
   }
 
   function renderHome() {

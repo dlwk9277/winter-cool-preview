@@ -33,7 +33,7 @@
     "Fan roller": "风轮", "Spins to blow air into your room.": "转动时把风送进房间。",
     "Back casing": "后壳", "The body that holds the unit on your wall.": "固定在墙上的机身。",
     "Cooling coil": "冷凝管", "Takes the heat out of the room air.": "带走室内空气里的热量。",
-    "Services and prices": "服务和价格", "Work out my price": "计算我的价格",
+    "Services and prices": "服务和价格", "Aircon services and prices": "冷气服务和价格", "Work out my price": "计算我的价格",
     "Hi, I would like a quote for checking or repair.": "你好，我想询问检查或维修的报价。",
     "Hi, I would like a quote for a new aircon installation.": "你好，我想询问安装新冷气的报价。",
     /* before and after */

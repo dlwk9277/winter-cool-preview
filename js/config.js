@@ -1,5 +1,4 @@
 /* Winter Cool Air-Con Service: website settings */
-
 window.SITE = {
   "phoneDisplay": "+65 9129 9287",
   "phoneIntl": "6591299287",
@@ -12,7 +11,7 @@ window.SITE = {
   "hoursText": "",
   "pay": {
     "on": true,
-    "style": "cards",
+    "style": "compact",
     "uen": "201604841H",
     "paynowNumber": "90259840",
     "qr": "assets/img/paynow-qr.webp"
@@ -26,7 +25,7 @@ window.SITE = {
     "heroTitle": "Walk in. Feel the chill.",
     "priceNote": "Price first. See it before you book.",
     "heroSub": "Aircon servicing, chemical wash, gas top-up, repair and new installation in Singapore.",
-    "pricesTitle": "Services and prices",
+    "pricesTitle": "Aircon services and prices",
     "pricesIntro": "Prices are per visit. No contract needed.",
     "quoteTitle": "Work out your price, then book",
     "quoteIntro": "Pick the service and the number of units. Your booking goes to us on WhatsApp."
